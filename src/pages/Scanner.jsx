@@ -21,9 +21,11 @@ const Scanner = () => {
     fetchUser();
     fetchResults();
     
-    // Auto-refresh every 60 seconds
+    // Auto-refresh every 60 seconds (only when tab is visible)
     const interval = setInterval(() => {
-      fetchResults();
+      if (!document.hidden) {
+        fetchResults();
+      }
     }, 60000);
 
     return () => clearInterval(interval);

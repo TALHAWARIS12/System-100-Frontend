@@ -64,7 +64,9 @@ const GoldScanner = () => {
       }
     });
 
-    const interval = setInterval(fetchData, 60000);
+    const interval = setInterval(() => {
+      if (!document.hidden) fetchData();
+    }, 60000);
 
     return () => {
       off('scanner:newSignal');

@@ -17,7 +17,9 @@ const MultiAssetTrades = () => {
 
   useEffect(() => {
     fetchData();
-    const interval = setInterval(fetchData, 15000);
+    const interval = setInterval(() => {
+      if (!document.hidden) fetchData();
+    }, 60000);
     return () => clearInterval(interval);
   }, [activeCategory, activeTimeframe]);
 
