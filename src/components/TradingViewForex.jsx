@@ -45,7 +45,7 @@ const TradingViewForex = memo(({
           theme: theme,
           style: '1',
           locale: 'en',
-          toolbar_bg: '#0d1117',
+          toolbar_bg: '#091124',
           enable_publishing: false,
           allow_symbol_change: true,
           hide_top_toolbar: !showToolbar,
@@ -53,8 +53,8 @@ const TradingViewForex = memo(({
           hide_side_toolbar: false,
           save_image: false,
           container_id: widgetId.current,
-          backgroundColor: '#0d1117',
-          gridColor: 'rgba(255, 255, 255, 0.06)',
+          backgroundColor: '#091124',
+          gridColor: 'rgba(212, 175, 55, 0.08)',
           studies: [
             'RSI@tv-basicstudies',
             'MACD@tv-basicstudies'
@@ -88,7 +88,7 @@ const TradingViewForex = memo(({
   }, [symbol, interval, theme, height, showToolbar]);
 
   return (
-    <div ref={container} className="rounded-lg overflow-hidden bg-dark-800 border border-dark-600">
+    <div ref={container} className="rounded-[12px] overflow-hidden bg-[#091124] border border-[#D4AF37]/25">
       <div id={widgetId.current} style={{ height: `${height}px`, width: '100%' }} />
     </div>
   );

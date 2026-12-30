@@ -20,7 +20,7 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (formData.password !== formData.confirmPassword) {
       toast.error('Passwords do not match');
       return;
@@ -37,7 +37,7 @@ const Register = () => {
       email: formData.email,
       password: formData.password
     });
-    
+
     if (result.success) {
       toast.success('Registration successful!');
       navigate('/dashboard');
@@ -47,13 +47,16 @@ const Register = () => {
   };
 
   return (
-    <div className="card p-8">
-      <h2 className="text-2xl font-bold text-white mb-6">Create Account</h2>
-      
+    <div className="gold-card p-8">
+      <div className="mb-6">
+        <p className="metric-label mb-1">Join The Circle</p>
+        <h2 className="text-2xl font-extrabold text-white tracking-tight">Create Account</h2>
+      </div>
+
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label htmlFor="firstName" className="block text-sm font-medium text-gray-300 mb-2">
+            <label htmlFor="firstName" className="block text-xs font-bold uppercase tracking-[0.1em] text-[#E5B83B] mb-2">
               First Name
             </label>
             <input
@@ -69,7 +72,7 @@ const Register = () => {
           </div>
 
           <div>
-            <label htmlFor="lastName" className="block text-sm font-medium text-gray-300 mb-2">
+            <label htmlFor="lastName" className="block text-xs font-bold uppercase tracking-[0.1em] text-[#E5B83B] mb-2">
               Last Name
             </label>
             <input
@@ -86,7 +89,7 @@ const Register = () => {
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
+          <label htmlFor="email" className="block text-xs font-bold uppercase tracking-[0.1em] text-[#E5B83B] mb-2">
             Email Address
           </label>
           <input
@@ -97,12 +100,12 @@ const Register = () => {
             onChange={handleChange}
             required
             className="input"
-            placeholder="you@example.com"
+            placeholder="member@goldcirclecapital.com"
           />
         </div>
 
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-2">
+          <label htmlFor="password" className="block text-xs font-bold uppercase tracking-[0.1em] text-[#E5B83B] mb-2">
             Password
           </label>
           <input
@@ -118,7 +121,7 @@ const Register = () => {
         </div>
 
         <div>
-          <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-300 mb-2">
+          <label htmlFor="confirmPassword" className="block text-xs font-bold uppercase tracking-[0.1em] text-[#E5B83B] mb-2">
             Confirm Password
           </label>
           <input
@@ -136,15 +139,15 @@ const Register = () => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full btn btn-primary"
+          className="w-full btn btn-gold py-3 mt-2"
         >
           {loading ? 'Creating account...' : 'Create Account'}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-gray-400">
+      <p className="mt-6 text-center text-sm text-[#94A3B8]">
         Already have an account?{' '}
-        <Link to="/login" className="text-primary-500 hover:text-primary-400 font-medium">
+        <Link to="/login" className="text-[#E5B83B] hover:text-[#FFD700] font-semibold transition-colors">
           Sign in
         </Link>
       </p>

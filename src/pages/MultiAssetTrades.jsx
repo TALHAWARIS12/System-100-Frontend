@@ -3,7 +3,7 @@ import api from '../utils/api';
 import useAuthStore from '../store/authStore';
 import UnlimitedBadge from '../components/UnlimitedBadge';
 import UpsellModal from '../components/UpsellModal';
-import toast from 'react-hot-toast';
+import StatusBadge from '../components/StatusBadge';
 
 const MultiAssetTrades = () => {
   const { user, isUnlimitedTier } = useAuthStore();
@@ -61,44 +61,42 @@ const MultiAssetTrades = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-6 space-y-8">
+    <div className="space-y-6 slide-in">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+      <div className="gold-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center space-x-3 mb-2">
-            <span className="text-3xl">🌐</span>
-            <h1 className="text-3xl font-black text-white tracking-tight">Multi-Asset Trades Hub</h1>
+          <p className="metric-label mb-1">Curated Trade Execution</p>
+          <div className="flex flex-wrap items-center gap-3 mb-1.5">
+            <h1 className="text-3xl font-extrabold text-white tracking-tight">
+              Multi-Asset Trades Hub
+            </h1>
             <UnlimitedBadge onClick={() => setShowUpsell(true)} />
+            <StatusBadge variant="live">LIVE FEEDS</StatusBadge>
           </div>
-          <p className="text-slate-400 text-sm">
-            Professional educator calls and automated setups across Forex, Crypto, Indices & Commodities.
+          <p className="text-[#94A3B8] text-sm">
+            Professional educator calls and automated setups across Forex, Crypto, Indices &amp; Commodities.
           </p>
         </div>
 
-        <div className="flex items-center space-x-2 bg-slate-950/80 p-3 rounded-xl border border-slate-800">
-          <div className="text-xs text-slate-400">Live Feeds:</div>
-          <div className="flex items-center space-x-3 text-xs font-mono font-semibold">
-            <span className="text-emerald-400">BTC ${cryptoPrices['BTCUSD']?.price?.toLocaleString() || '---'}</span>
-            <span className="text-emerald-400">ETH ${cryptoPrices['ETHUSD']?.price?.toLocaleString() || '---'}</span>
-            <span className="text-purple-400">SOL ${cryptoPrices['SOLUSD']?.price?.toLocaleString() || '---'}</span>
-            <span className="text-blue-400">XRP ${cryptoPrices['XRPUSD']?.price?.toLocaleString() || '---'}</span>
+        <div className="gcc-well px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <span className="metric-label !text-[10px]">Live Spot</span>
+          <div className="flex flex-wrap items-center gap-3 text-xs font-mono font-bold tabular-nums">
+            <span className="text-[#34D399]">BTC ${cryptoPrices['BTCUSD']?.price?.toLocaleString() || '---'}</span>
+            <span className="text-[#34D399]">ETH ${cryptoPrices['ETHUSD']?.price?.toLocaleString() || '---'}</span>
+            <span className="text-[#E5B83B]">SOL ${cryptoPrices['SOLUSD']?.price?.toLocaleString() || '---'}</span>
+            <span className="text-[#93C5FD]">XRP ${cryptoPrices['XRPUSD']?.price?.toLocaleString() || '---'}</span>
           </div>
         </div>
       </div>
 
       {/* Category & Timeframe Controls */}
-      <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
-        {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800">
+      <div className="flex flex-col xl:flex-row gap-4 justify-between items-start xl:items-center">
+        <div className="tab-group">
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center space-x-2 ${
-                activeCategory === cat.id
-                  ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
-              }`}
+              className={`tab-pill ${activeCategory === cat.id ? 'tab-pill-active' : ''}`}
             >
               <span>{cat.icon}</span>
               <span>{cat.label}</span>
@@ -106,18 +104,15 @@ const MultiAssetTrades = () => {
           ))}
         </div>
 
-        {/* Timeframe Selector */}
-        <div className="flex items-center space-x-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800">
-          <span className="text-xs font-medium text-slate-400 px-2">Timeframe:</span>
+        <div className="tab-group">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#E5B83B] px-2.5 self-center">
+            Timeframe:
+          </span>
           {timeframes.map((tf) => (
             <button
               key={tf.id}
               onClick={() => setActiveTimeframe(tf.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                activeTimeframe === tf.id
-                  ? 'bg-cyan-500 text-slate-950'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
-              }`}
+              className={`tab-pill !py-1.5 !px-3 text-xs ${activeTimeframe === tf.id ? 'tab-pill-active' : ''}`}
             >
               {tf.label}
             </button>
@@ -128,28 +123,28 @@ const MultiAssetTrades = () => {
       {/* Trades Grid */}
       {loading ? (
         <div className="py-20 text-center space-y-3">
-          <div className="w-8 h-8 border-2 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-slate-400 text-sm">Loading multi-asset setups...</p>
+          <div className="w-10 h-10 border-4 border-[#D4AF37]/25 border-t-[#FFD700] rounded-full animate-spin mx-auto" />
+          <p className="text-[#94A3B8] text-sm">Loading multi-asset setups...</p>
         </div>
       ) : trades.length === 0 && signals.length === 0 ? (
-        <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-12 text-center space-y-4">
-          <div className="text-5xl">📡</div>
-          <h3 className="text-xl font-bold text-white">No Active Trades in Selected View</h3>
-          <p className="text-slate-400 text-sm max-w-md mx-auto">
+        <div className="card p-12 text-center space-y-3">
+          <div className="text-4xl">📡</div>
+          <h3 className="text-xl font-extrabold text-white">No Active Trades in Selected View</h3>
+          <p className="text-[#94A3B8] text-sm max-w-md mx-auto">
             Our educator scanner and automated engines are monitoring real-time feeds for {activeCategory} on {activeTimeframe}.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {[
-            ...trades.map(t => ({ ...t, isTrade: true })),
-            ...signals.map(s => {
+            ...trades.map((t) => ({ ...t, isTrade: true })),
+            ...signals.map((s) => {
               const assetUpper = (s.asset || '').toUpperCase();
               let detectedCat = s.category;
               if (!detectedCat || detectedCat === 'Automated Signal') {
-                if (['BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'ADA', 'BNB', 'LTC'].some(c => assetUpper.includes(c))) {
+                if (['BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'ADA', 'BNB', 'LTC'].some((c) => assetUpper.includes(c))) {
                   detectedCat = 'Crypto';
-                } else if (['US30', 'NAS100', 'SPX', 'DJI', 'XAU', 'XAG'].some(i => assetUpper.includes(i))) {
+                } else if (['US30', 'NAS100', 'SPX', 'DJI', 'XAU', 'XAG'].some((i) => assetUpper.includes(i))) {
                   detectedCat = 'Indices';
                 } else {
                   detectedCat = 'Forex';
@@ -173,7 +168,7 @@ const MultiAssetTrades = () => {
               };
             })
           ]
-            .filter(trade => {
+            .filter((trade) => {
               if (activeCategory !== 'all') {
                 const cat = (trade.category || '').toLowerCase();
                 if (activeCategory === 'crypto' && !cat.includes('crypto')) return false;
@@ -191,83 +186,87 @@ const MultiAssetTrades = () => {
               return true;
             })
             .map((trade) => (
-            <div
-              key={trade.id}
-              className="bg-slate-900 border border-slate-800 hover:border-amber-500/40 rounded-2xl p-6 shadow-xl space-y-5 transition group"
-            >
-              {/* Card Header */}
-              <div className="flex justify-between items-start">
-                <div>
-                  <div className="flex items-center space-x-2">
-                    <span className="text-xl font-extrabold text-white tracking-wide">{trade.asset}</span>
-                    <span className="px-2 py-0.5 bg-slate-800 text-slate-300 text-xs font-bold rounded uppercase">
-                      {trade.timeframe || '1h'}
+              <div
+                key={trade.id}
+                className="card card-interactive p-6 space-y-5 group"
+              >
+                {/* Card Header */}
+                <div className="flex justify-between items-start">
+                  <div>
+                    <div className="flex items-center space-x-2">
+                      <span className="text-xl font-extrabold text-white tracking-wide group-hover:text-[#FFD700] transition-colors">
+                        {trade.asset}
+                      </span>
+                      <span className="badge badge-cobalt !px-2 !py-0.5 !text-[10px]">
+                        {trade.timeframe || '1h'}
+                      </span>
+                    </div>
+                    <span className="text-xs text-[#94A3B8] capitalize mt-1 inline-block">
+                      {trade.category || 'Forex'}
                     </span>
                   </div>
-                  <span className="text-xs text-slate-400 capitalize">{trade.category || 'Forex'}</span>
+
+                  <div className="flex flex-col items-end space-y-1.5">
+                    <span
+                      className={`badge ${trade.direction === 'buy' ? 'badge-green' : 'badge-red'}`}
+                    >
+                      {trade.direction}
+                    </span>
+                    <span className="text-[10px] text-[#E5B83B] font-mono uppercase">
+                      Status: {trade.status}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex flex-col items-end space-y-1">
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs font-black tracking-wider uppercase ${
-                      trade.direction === 'buy'
-                        ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                        : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
-                    }`}
-                  >
-                    {trade.direction}
-                  </span>
-                  <span className="text-[10px] text-amber-400/80 font-mono">Status: {trade.status}</span>
-                </div>
-              </div>
+                {/* Price Levels Grid */}
+                <div className="grid grid-cols-2 gap-3 gcc-well p-4 text-sm">
+                  <div>
+                    <div className="metric-label !text-[10px]">Entry</div>
+                    <div className="font-mono font-extrabold text-white mt-0.5 tabular-nums">{trade.entry}</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] text-[#F87171] uppercase font-bold tracking-wider">Stop Loss</div>
+                    <div className="font-mono font-extrabold text-[#F87171] mt-0.5 tabular-nums">{trade.stopLoss}</div>
+                  </div>
 
-              {/* Price Levels Grid */}
-              <div className="grid grid-cols-2 gap-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800/80 text-sm">
-                <div>
-                  <div className="text-xs text-slate-500 uppercase font-semibold">Entry</div>
-                  <div className="font-mono font-bold text-white">{trade.entry}</div>
-                </div>
-                <div>
-                  <div className="text-xs text-slate-500 uppercase font-semibold">Stop Loss</div>
-                  <div className="font-mono font-bold text-rose-400">{trade.stopLoss}</div>
-                </div>
-
-                <div className="col-span-2 pt-2 border-t border-slate-800/60 space-y-1.5">
-                  <div className="text-xs text-slate-400 font-medium">Independent Take Profits:</div>
-                  <div className="grid grid-cols-3 gap-2 font-mono text-xs text-center">
-                    <div className="bg-emerald-950/40 border border-emerald-500/30 p-1.5 rounded">
-                      <div className="text-[10px] text-emerald-500 font-bold">TP1</div>
-                      <div className="text-emerald-300 font-bold">{trade.takeProfit1 || trade.takeProfit}</div>
-                    </div>
-                    <div className="bg-emerald-950/40 border border-emerald-500/30 p-1.5 rounded">
-                      <div className="text-[10px] text-emerald-400 font-bold">TP2</div>
-                      <div className="text-emerald-300 font-bold">{trade.takeProfit2 || '---'}</div>
-                    </div>
-                    <div className="bg-emerald-950/40 border border-emerald-500/30 p-1.5 rounded">
-                      <div className="text-[10px] text-emerald-300 font-bold">TP3</div>
-                      <div className="text-emerald-300 font-bold">{trade.takeProfit3 || '---'}</div>
+                  <div className="col-span-2 pt-2.5 border-t border-[#D4AF37]/15 space-y-2">
+                    <div className="text-[11px] text-[#94A3B8] font-semibold">Independent Take Profits:</div>
+                    <div className="grid grid-cols-3 gap-2 font-mono text-xs text-center tabular-nums">
+                      <div className="bg-[#10B981]/10 border border-[#10B981]/30 p-2 rounded-lg">
+                        <div className="text-[10px] text-[#34D399] font-bold">TP1</div>
+                        <div className="text-white font-bold mt-0.5">{trade.takeProfit1 || trade.takeProfit}</div>
+                      </div>
+                      <div className="bg-[#10B981]/10 border border-[#10B981]/30 p-2 rounded-lg">
+                        <div className="text-[10px] text-[#34D399] font-bold">TP2</div>
+                        <div className="text-white font-bold mt-0.5">{trade.takeProfit2 || '---'}</div>
+                      </div>
+                      <div className="bg-[#10B981]/10 border border-[#10B981]/30 p-2 rounded-lg">
+                        <div className="text-[10px] text-[#34D399] font-bold">TP3</div>
+                        <div className="text-white font-bold mt-0.5">{trade.takeProfit3 || '---'}</div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Card Footer */}
-              <div className="flex justify-between items-center text-xs text-slate-400 pt-2 border-t border-slate-800/60">
-                <div>
-                  Educator: <span className="text-slate-200 font-semibold">{trade.educator?.firstName || 'Gold Circle Educator'}</span>
-                </div>
-                {trade.rrRatio && (
-                  <div className="font-mono text-amber-400 font-bold">
-                    R:R 1:{trade.rrRatio}
+                {/* Card Footer */}
+                <div className="flex justify-between items-center text-xs text-[#94A3B8] pt-2 border-t border-[#D4AF37]/15">
+                  <div>
+                    Educator:{' '}
+                    <span className="text-white font-semibold">
+                      {trade.educator?.firstName || 'Gold Circle Educator'}
+                    </span>
                   </div>
-                )}
+                  {trade.rrRatio && (
+                    <div className="font-mono text-[#FFD700] font-extrabold">
+                      R:R 1:{trade.rrRatio}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
         </div>
       )}
 
-      {/* Upsell Modal */}
       <UpsellModal isOpen={showUpsell} onClose={() => setShowUpsell(false)} featureName="Multi-Asset Trades Hub" />
     </div>
   );

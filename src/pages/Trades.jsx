@@ -27,39 +27,38 @@ const Trades = () => {
   const getStatusBadge = (status) => {
     const badges = {
       active: 'badge badge-green',
-      closed: 'badge badge-blue',
+      closed: 'badge badge-cobalt',
       cancelled: 'badge badge-red'
     };
-    return badges[status] || 'badge';
+    return badges[status] || 'badge badge-secondary';
   };
 
   const getResultBadge = (result) => {
     const badges = {
       win: 'badge badge-green',
       loss: 'badge badge-red',
-      breakeven: 'badge badge-yellow',
-      pending: 'badge badge-blue'
+      breakeven: 'badge badge-gold',
+      pending: 'badge badge-cobalt'
     };
-    return badges[result] || 'badge';
+    return badges[result] || 'badge badge-secondary';
   };
 
   return (
-    <div>
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Trade Signals</h1>
-        <p className="text-gray-400">Professional trade ideas from our educators</p>
+    <div className="space-y-6 slide-in">
+      <div className="pb-5 border-b border-[#D4AF37]/20">
+        <p className="metric-label mb-1">Educator Calls</p>
+        <h1 className="text-3xl font-extrabold text-white tracking-tight">Trade Signals</h1>
+        <p className="text-[#94A3B8] text-sm mt-1">Professional trade ideas curated by our educators</p>
       </div>
 
       {/* Filter Tabs */}
-      <div className="mb-6 flex space-x-2">
+      <div className="tab-group">
         {['active', 'closed', 'all'].map((status) => (
           <button
             key={status}
             onClick={() => setFilter(status === 'all' ? '' : status)}
-            className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-              filter === (status === 'all' ? '' : status)
-                ? 'bg-primary-600 text-white'
-                : 'bg-dark-700 text-gray-300 hover:bg-dark-600'
+            className={`tab-pill ${
+              filter === (status === 'all' ? '' : status) ? 'tab-pill-active' : ''
             }`}
           >
             {status.charAt(0).toUpperCase() + status.slice(1)}
@@ -70,34 +69,34 @@ const Trades = () => {
       {/* Trades List */}
       {loading ? (
         <div className="text-center py-12">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
-          <p className="mt-4 text-gray-400">Loading trades...</p>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-[#D4AF37]/25 border-t-[#FFD700]" />
+          <p className="mt-4 text-[#94A3B8]">Loading trades...</p>
         </div>
       ) : trades.length === 0 ? (
         <div className="card p-12 text-center">
-          <SignalIcon className="w-16 h-16 text-gray-600 mx-auto mb-4" />
-          <h3 className="text-xl font-semibold text-white mb-2">No Trades Found</h3>
-          <p className="text-gray-400">Check back later for new trade signals</p>
+          <SignalIcon className="w-14 h-14 text-[#E5B83B] mx-auto mb-4 opacity-80" />
+          <h3 className="text-xl font-extrabold text-white mb-2">No Trades Found</h3>
+          <p className="text-[#94A3B8]">Check back later for new trade signals</p>
         </div>
       ) : (
         <div className="space-y-4">
           {trades.map((trade) => (
-            <div key={trade.id} className="card p-6">
+            <div key={trade.id} className="card card-interactive p-6">
               <div className="flex items-start justify-between mb-4">
                 <div className="flex-1">
-                  <div className="flex items-center mb-2">
-                    <h3 className="text-2xl font-bold text-white mr-3">{trade.asset}</h3>
-                    <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                      trade.direction === 'buy' ? 'bg-green-900 text-green-300' : 'bg-red-900 text-red-300'
-                    }`}>
+                  <div className="flex items-center gap-3 mb-2">
+                    <h3 className="text-2xl font-extrabold text-white">{trade.asset}</h3>
+                    <span className={`badge ${trade.direction === 'buy' ? 'badge-green' : 'badge-red'}`}>
                       {trade.direction.toUpperCase()}
                     </span>
                   </div>
-                  <div className="flex items-center text-sm text-gray-400">
-                    <UserCircleIcon className="w-4 h-4 mr-1" />
-                    {trade.educator?.firstName} {trade.educator?.lastName}
-                    <span className="mx-2">•</span>
-                    {format(new Date(trade.createdAt), 'MMM dd, yyyy HH:mm')}
+                  <div className="flex items-center text-xs text-[#94A3B8]">
+                    <UserCircleIcon className="w-4 h-4 mr-1 text-[#E5B83B]" />
+                    <span className="text-[#E2E8F0] font-semibold">
+                      {trade.educator?.firstName} {trade.educator?.lastName}
+                    </span>
+                    <span className="mx-2">&bull;</span>
+                    <span className="font-mono">{format(new Date(trade.createdAt), 'MMM dd, yyyy HH:mm')}</span>
                   </div>
                 </div>
                 <div className="flex flex-col items-end space-y-2">
@@ -112,24 +111,24 @@ const Trades = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 gcc-well p-4">
                 <div>
-                  <p className="text-xs text-gray-400 mb-1">Entry Price</p>
-                  <p className="text-lg font-semibold text-white">{parseFloat(trade.entry).toFixed(5)}</p>
+                  <p className="metric-label !text-[10px] mb-1">Entry Price</p>
+                  <p className="text-lg font-extrabold text-white font-mono tabular-nums">{parseFloat(trade.entry).toFixed(5)}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 mb-1">Stop Loss</p>
-                  <p className="text-lg font-semibold text-red-400">{parseFloat(trade.stopLoss).toFixed(5)}</p>
+                  <p className="text-[10px] text-[#F87171] font-bold uppercase tracking-wider mb-1">Stop Loss</p>
+                  <p className="text-lg font-extrabold text-[#F87171] font-mono tabular-nums">{parseFloat(trade.stopLoss).toFixed(5)}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 mb-1">Take Profit</p>
-                  <p className="text-lg font-semibold text-green-400">{parseFloat(trade.takeProfit).toFixed(5)}</p>
+                  <p className="text-[10px] text-[#34D399] font-bold uppercase tracking-wider mb-1">Take Profit</p>
+                  <p className="text-lg font-extrabold text-[#34D399] font-mono tabular-nums">{parseFloat(trade.takeProfit).toFixed(5)}</p>
                 </div>
                 {trade.pips && (
                   <div>
-                    <p className="text-xs text-gray-400 mb-1">Pips</p>
-                    <p className={`text-lg font-semibold ${
-                      parseFloat(trade.pips) >= 0 ? 'text-green-400' : 'text-red-400'
+                    <p className="metric-label !text-[10px] mb-1">Pips</p>
+                    <p className={`text-lg font-extrabold font-mono tabular-nums ${
+                      parseFloat(trade.pips) >= 0 ? 'text-[#34D399]' : 'text-[#F87171]'
                     }`}>
                       {trade.pips > 0 ? '+' : ''}{parseFloat(trade.pips).toFixed(1)}
                     </p>
@@ -138,8 +137,8 @@ const Trades = () => {
               </div>
 
               {trade.notes && (
-                <div className="pt-4 border-t border-dark-700">
-                  <p className="text-sm text-gray-300">{trade.notes}</p>
+                <div className="pt-4 border-t border-[#D4AF37]/15">
+                  <p className="text-sm text-[#E2E8F0]">{trade.notes}</p>
                 </div>
               )}
             </div>

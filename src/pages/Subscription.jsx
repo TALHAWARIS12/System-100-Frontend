@@ -5,6 +5,7 @@ import { toast } from 'react-hot-toast';
 import useAuthStore from '../store/authStore';
 import { CheckCircleIcon, XCircleIcon, SparklesIcon, StarIcon } from '@heroicons/react/24/outline';
 import { CheckIcon } from '@heroicons/react/24/solid';
+import StatusBadge from '../components/StatusBadge';
 
 const Subscription = () => {
   const navigate = useNavigate();
@@ -74,83 +75,85 @@ const Subscription = () => {
 
   const hasAccess = hasActiveSubscription();
   const isExpired = Boolean(subscription?.endDate && new Date(subscription.endDate) < new Date());
-  const currentTier = user?.subscriptionTier || subscription?.tier || 'none';
 
   if (plansLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-12 h-12 border-4 border-yellow-500/30 border-t-yellow-500 rounded-full animate-spin" />
+        <div className="w-12 h-12 border-4 border-[#D4AF37]/25 border-t-[#FFD700] rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4">
+    <div className="max-w-6xl mx-auto space-y-10 slide-in">
       {/* Header */}
-      <div className="text-center mb-12">
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-yellow-400 via-yellow-500 to-amber-600 mb-6 shadow-lg shadow-yellow-500/30">
-          <SparklesIcon className="w-10 h-10 text-white" />
+      <div className="text-center">
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[#FFD700] via-[#D4AF37] to-[#A37E1E] mb-6 shadow-[0_0_32px_rgba(212,175,55,0.38)]">
+          <SparklesIcon className="w-10 h-10 text-[#091124]" />
         </div>
-        <h1 className="text-4xl font-bold mb-3 bg-gradient-to-r from-yellow-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+        <h1 className="text-4xl font-extrabold mb-3 text-gold-metallic tracking-tight">
           Gold Circle Membership
         </h1>
-        <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-          Join the Gold Circle and unlock your full trading potential
+        <p className="text-[#94A3B8] text-lg max-w-2xl mx-auto">
+          Join the Gold Circle and unlock institutional-grade signals, scanners, and desk analytics.
         </p>
       </div>
 
       {/* Current Status */}
-      <div className="card p-6 mb-10 border border-yellow-500/10">
-        <h2 className="text-xl font-bold text-white mb-4 flex items-center">
-          <StarIcon className="w-6 h-6 text-yellow-400 mr-2" />
-          Current Status
+      <div className="gold-card p-6">
+        <h2 className="text-lg font-extrabold text-white mb-4 flex items-center gap-2">
+          <StarIcon className="w-5 h-5 text-[#FFD700]" />
+          <span>Current Membership Status</span>
         </h2>
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center">
             {hasAccess ? (
               <>
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center mr-4 shadow-lg shadow-yellow-500/20">
+                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#10B981] to-[#059669] flex items-center justify-center mr-4 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
                   <CheckCircleIcon className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <p className="text-lg font-semibold text-white">
-                    Active <span className="text-yellow-400">Gold Circle</span> Membership
-                  </p>
-                  <p className="text-sm text-gray-400">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <p className="text-lg font-extrabold text-white">
+                      Active <span className="text-[#FFD700]">Gold Circle</span> Membership
+                    </p>
+                    <StatusBadge variant="success">Active</StatusBadge>
+                  </div>
+                  <p className="text-sm text-[#94A3B8] mt-0.5">
                     {subscription?.endDate && `Renews on ${new Date(subscription.endDate).toLocaleDateString('en-GB')}`}
                   </p>
                 </div>
               </>
             ) : isExpired ? (
               <>
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-amber-600 to-red-700 flex items-center justify-center mr-4 shadow-lg shadow-amber-600/20">
-                  <XCircleIcon className="w-8 h-8 text-amber-200" />
+                <div className="w-14 h-14 rounded-full bg-[#EF4444]/20 border border-[#EF4444]/40 flex items-center justify-center mr-4">
+                  <XCircleIcon className="w-8 h-8 text-[#F87171]" />
                 </div>
                 <div>
-                  <p className="text-lg font-semibold text-white">Membership Expired</p>
-                  <p className="text-sm text-gray-400">
+                  <p className="text-lg font-extrabold text-white">Membership Expired</p>
+                  <p className="text-sm text-[#94A3B8]">
                     Expired on {new Date(subscription.endDate).toLocaleDateString('en-GB')}. Choose a plan below to renew your access.
                   </p>
                 </div>
               </>
             ) : (
               <>
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-gray-500 to-gray-700 flex items-center justify-center mr-4">
-                  <XCircleIcon className="w-8 h-8 text-gray-300" />
+                <div className="w-14 h-14 rounded-full bg-[#091124]/70 border border-[#D4AF37]/25 flex items-center justify-center mr-4">
+                  <XCircleIcon className="w-8 h-8 text-[#94A3B8]" />
                 </div>
                 <div>
-                  <p className="text-lg font-semibold text-white">No Active Membership</p>
-                  <p className="text-sm text-gray-400">Choose a plan below to join the Gold Circle</p>
+                  <p className="text-lg font-extrabold text-white">No Active Membership</p>
+                  <p className="text-sm text-[#94A3B8]">Choose a plan below to join the Gold Circle</p>
                 </div>
               </>
             )}
           </div>
           {hasAccess ? (
-            <button onClick={handleManageSubscription} disabled={loading} className="btn btn-ghost border border-yellow-500/20 text-yellow-400 hover:bg-yellow-500/10">
+            <button onClick={handleManageSubscription} disabled={loading} className="btn btn-gold-secondary">
               Manage Subscription
             </button>
           ) : (
-            <a href="#plans" className="btn btn-primary bg-yellow-500 hover:bg-yellow-400 text-dark-900 font-bold px-6 py-2.5 rounded-lg transition">
+            <a href="#plans" className="btn btn-gold px-6 py-2.5">
               {isExpired ? 'Renew Membership' : 'Select Plan'}
             </a>
           )}
@@ -160,12 +163,13 @@ const Subscription = () => {
       {/* Plans Grid */}
       {!hasAccess && plans.length > 0 && (
         <>
-          <div id="plans" className="text-center mb-8 scroll-mt-6">
-            <h2 className="text-2xl font-bold text-white mb-2">Choose Your Gold Circle Plan</h2>
-            <p className="text-gray-400">All plans include full platform access &bull; USD pricing &bull; Cancel anytime</p>
+          <div id="plans" className="text-center scroll-mt-6">
+            <p className="metric-label mb-1">Membership Tiers</p>
+            <h2 className="text-2xl font-extrabold text-white mb-2">Choose Your Gold Circle Plan</h2>
+            <p className="text-[#94A3B8] text-sm">All plans include full platform access &bull; USD pricing &bull; Cancel anytime</p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {plans.map((plan) => {
               const isSelected = selectedPlan === plan.planId;
               const monthly = plan.monthlyPrice ?? plan.price ?? 0;
@@ -176,88 +180,77 @@ const Subscription = () => {
                 <div
                   key={plan.planId}
                   onClick={() => setSelectedPlan(plan.planId)}
-                  className={`relative card cursor-pointer transition-all duration-300 overflow-visible border ${
+                  className={`gold-plan-card cursor-pointer ${
                     isSelected
-                      ? 'ring-2 ring-yellow-400 shadow-xl shadow-yellow-500/20 scale-[1.02] border-yellow-500/40'
-                      : 'border-primary-500/10 hover:border-yellow-500/20 hover:shadow-lg'
+                      ? 'ring-2 ring-[#FFD700] border-[#FFD700] shadow-[0_12px_36px_rgba(27,61,138,0.45),0_0_24px_rgba(212,175,55,0.3)] scale-[1.015]'
+                      : 'hover:border-[#D4AF37]/50'
                   }`}
                 >
-                  {/* Popular badge */}
                   {plan.planId === 'gold-circle' && (
-                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-10">
-                      <span className="bg-gradient-to-r from-yellow-400 to-amber-500 text-dark-900 text-xs font-bold px-4 py-1.5 rounded-full shadow-lg uppercase tracking-wider">
+                    <div className="absolute -top-3.5 left-1/2 transform -translate-x-1/2 z-10">
+                      <span className="bg-gradient-to-r from-[#FFD700] via-[#E5B83B] to-[#D4AF37] text-[#091124] text-[11px] font-extrabold px-4 py-1 rounded-full shadow-[0_4px_16px_rgba(212,175,55,0.4)] uppercase tracking-wider">
                         Most Popular
                       </span>
                     </div>
                   )}
 
-                  {/* No Test badge */}
                   {plan.noTest && (
                     <div className="absolute top-4 right-4 z-10">
-                      <span className="bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-2.5 py-1 rounded-full border border-emerald-500/30 uppercase tracking-wider">
-                        No Test
-                      </span>
+                      <span className="badge badge-green !text-[10px]">No Test</span>
                     </div>
                   )}
 
-                  {/* Selection indicator */}
                   <div className={`absolute top-4 left-4 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all ${
-                    isSelected ? 'border-yellow-400 bg-yellow-500' : 'border-gray-600'
+                    isSelected ? 'border-[#FFD700] bg-[#FFD700]' : 'border-[#94A3B8]/50'
                   }`}>
-                    {isSelected && <CheckIcon className="w-4 h-4 text-dark-900" />}
+                    {isSelected && <CheckIcon className="w-4 h-4 text-[#091124]" />}
                   </div>
 
-                  <div className="p-6 pt-8">
-                    {/* Plan icon */}
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center mb-4 shadow-lg shadow-yellow-500/20">
-                      <SparklesIcon className="w-6 h-6 text-white" />
+                  <div className="p-6 pt-9">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#FFD700] via-[#D4AF37] to-[#A37E1E] flex items-center justify-center mb-4 shadow-[0_0_18px_rgba(212,175,55,0.3)]">
+                      <SparklesIcon className="w-6 h-6 text-[#091124]" />
                     </div>
 
-                    <h3 className="text-lg font-bold text-yellow-400 mb-1 pr-16">{plan.name}</h3>
-                    <p className="text-sm text-gray-500 mb-5">{plan.description}</p>
+                    <h3 className="text-lg font-extrabold text-[#FFD700] mb-1 pr-16">{plan.name}</h3>
+                    <p className="text-sm text-[#94A3B8] mb-5">{plan.description}</p>
 
-                    {/* Pricing */}
                     <div className="mb-6">
                       {isSetupPlan ? (
                         <>
-                          {/* Setup fee */}
                           <div className="flex items-baseline mb-1">
-                            <span className="text-sm text-gray-400 mr-1">$</span>
-                            <span className="text-3xl font-black text-white">{Number(setup).toFixed(2)}</span>
+                            <span className="text-sm text-[#94A3B8] mr-1">$</span>
+                            <span className="text-3xl font-extrabold text-white metric-value">{Number(setup).toFixed(2)}</span>
                           </div>
-                          <p className="text-xs text-gray-500 mb-3">One-off setup fee</p>
-                          {/* Then monthly */}
-                          <div className="flex items-baseline border-t border-primary-500/10 pt-3">
-                            <span className="text-sm text-yellow-400 mr-1">then $</span>
-                            <span className="text-xl font-bold text-yellow-400">{Number(monthly).toFixed(2)}</span>
-                            <span className="text-gray-500 ml-1 text-sm">/month</span>
+                          <p className="text-xs text-[#94A3B8] mb-3">One-off setup fee</p>
+                          <div className="flex items-baseline border-t border-[#D4AF37]/20 pt-3">
+                            <span className="text-sm text-[#E5B83B] mr-1">then $</span>
+                            <span className="text-xl font-extrabold text-[#FFD700] metric-value">{Number(monthly).toFixed(2)}</span>
+                            <span className="text-[#94A3B8] ml-1 text-sm">/month</span>
                           </div>
                         </>
                       ) : (
                         <div className="flex items-baseline">
-                          <span className="text-sm text-gray-400 mr-1">$</span>
-                          <span className="text-4xl font-black text-yellow-400">{Number(monthly).toFixed(2)}</span>
-                          <span className="text-gray-500 ml-1">/month</span>
+                          <span className="text-sm text-[#94A3B8] mr-1">$</span>
+                          <span className="text-4xl font-extrabold text-[#FFD700] metric-value">{Number(monthly).toFixed(2)}</span>
+                          <span className="text-[#94A3B8] ml-1">/month</span>
                         </div>
                       )}
                     </div>
 
-                    {/* Assimilation Account badge */}
                     {plan.hasAssimilationAccount && (
-                      <div className="bg-gradient-to-r from-yellow-500/10 to-amber-500/10 border border-yellow-500/20 rounded-lg p-3 mb-5">
-                        <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center flex-shrink-0">
-                            <span className="text-yellow-400 font-bold text-xs">{plan.accountSize}</span>
+                      <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-xl p-3 mb-5">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-9 h-9 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center flex-shrink-0">
+                            <span className="text-[#FFD700] font-extrabold text-xs">{plan.accountSize}</span>
                           </div>
                           <div>
-                            <p className="text-sm font-semibold text-yellow-400">Assimilation Account</p>
-                            <p className="text-xs text-gray-500">Funded {plan.accountSize} account included</p>
+                            <p className="text-sm font-bold text-[#FFD700]">Assimilation Account</p>
+                            <p className="text-xs text-[#94A3B8]">Funded {plan.accountSize} account included</p>
                           </div>
                         </div>
                       </div>
                     )}
 
-                    {/* Features */}
                     <div className="space-y-2.5">
                       {[
                         'Multi-Pair Trade Scanner',
@@ -270,19 +263,19 @@ const Subscription = () => {
                         'Referral Programme',
                         'Priority Support'
                       ].map((feature) => (
-                        <div key={feature} className="flex items-start gap-2">
-                          <div className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 bg-gradient-to-br from-yellow-400 to-amber-500">
-                            <CheckIcon className="w-2.5 h-2.5 text-white" />
+                        <div key={feature} className="flex items-start gap-2.5">
+                          <div className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 bg-gradient-to-br from-[#FFD700] to-[#D4AF37]">
+                            <CheckIcon className="w-2.5 h-2.5 text-[#091124]" />
                           </div>
-                          <span className="text-sm text-gray-300">{feature}</span>
+                          <span className="text-sm text-[#E2E8F0]">{feature}</span>
                         </div>
                       ))}
                       {plan.hasAssimilationAccount && (
-                        <div className="flex items-start gap-2">
-                          <div className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 bg-gradient-to-br from-emerald-400 to-green-500">
-                            <CheckIcon className="w-2.5 h-2.5 text-white" />
+                        <div className="flex items-start gap-2.5">
+                          <div className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 bg-[#10B981]">
+                            <CheckIcon className="w-2.5 h-2.5 text-[#091124]" />
                           </div>
-                          <span className="text-sm text-emerald-400 font-medium">{plan.accountSize} Funded Account &mdash; No Test</span>
+                          <span className="text-sm text-[#34D399] font-semibold">{plan.accountSize} Funded Account &mdash; No Test</span>
                         </div>
                       )}
                     </div>
@@ -293,9 +286,9 @@ const Subscription = () => {
           </div>
 
           {/* Subscribe CTA */}
-          <div className="text-center mb-8">
+          <div className="text-center">
             {(() => {
-              const plan = plans.find(p => p.planId === selectedPlan);
+              const plan = plans.find((p) => p.planId === selectedPlan);
               if (!plan) return null;
               const pm = plan.monthlyPrice ?? plan.price ?? 0;
               const ps = plan.setupFee ?? 0;
@@ -306,7 +299,7 @@ const Subscription = () => {
                 <button
                   onClick={() => handleSubscribe(selectedPlan)}
                   disabled={loading}
-                  className="btn btn-primary text-lg px-12 py-4 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 text-dark-900 font-bold rounded-xl shadow-lg shadow-yellow-500/30 transition-all"
+                  className="btn btn-gold text-base px-12 py-4 pulse-glow"
                 >
                   {loading ? (
                     <span className="flex items-center justify-center">
@@ -325,18 +318,20 @@ const Subscription = () => {
                 </button>
               );
             })()}
-            <p className="mt-4 text-sm text-gray-500">Secure payment powered by Stripe &bull; Cancel anytime</p>
+            <p className="mt-4 text-sm text-[#94A3B8]">Secure payment powered by Stripe &bull; Cancel anytime</p>
           </div>
 
           {/* Plan Comparison Table */}
-          <div className="card p-6 mb-8 overflow-x-auto">
-            <h3 className="text-lg font-bold text-white mb-6">Plan Comparison</h3>
-            <table className="w-full text-sm">
+          <div className="card p-6 overflow-x-auto">
+            <h3 className="text-lg font-extrabold text-white mb-5">Plan Comparison</h3>
+            <table className="gcc-table">
               <thead>
-                <tr className="border-b border-primary-500/10">
-                  <th className="text-left p-3 text-gray-500 font-bold text-[10px] uppercase">Feature</th>
-                  {plans.map(p => (
-                    <th key={p.planId} className="text-center p-3 font-bold text-[10px] uppercase text-yellow-400">{p.name.replace('Gold Circle ', '').replace('Subscription', '').trim() || 'Monthly'}</th>
+                <tr>
+                  <th>Feature</th>
+                  {plans.map((p) => (
+                    <th key={p.planId} className="text-center">
+                      {p.name.replace('Gold Circle ', '').replace('Subscription', '').trim() || 'Monthly'}
+                    </th>
                   ))}
                 </tr>
               </thead>
@@ -352,45 +347,45 @@ const Subscription = () => {
                   'Referral Programme',
                   'Priority Support',
                 ].map((feature) => (
-                  <tr key={feature} className="border-b border-primary-500/5">
-                    <td className="p-3 text-gray-300">{feature}</td>
-                    {plans.map(p => (
+                  <tr key={feature}>
+                    <td className="p-3 text-[#E2E8F0]">{feature}</td>
+                    {plans.map((p) => (
                       <td key={p.planId} className="text-center p-3">
-                        <span className="text-green-400 font-bold">✓</span>
+                        <span className="text-[#10B981] font-extrabold">✓</span>
                       </td>
                     ))}
                   </tr>
                 ))}
-                {/* Assimilation Account row */}
-                <tr className="border-b border-primary-500/5">
-                  <td className="p-3 text-emerald-400 font-medium">10k Funded Account</td>
-                  {plans.map(p => (
+                <tr>
+                  <td className="p-3 text-[#34D399] font-semibold">10k Funded Account</td>
+                  {plans.map((p) => (
                     <td key={p.planId} className="text-center p-3">
-                      {p.hasAssimilationAccount ? <span className="text-emerald-400 font-bold">✓</span> : <span className="text-gray-600">&mdash;</span>}
+                      {p.hasAssimilationAccount ? <span className="text-[#10B981] font-extrabold">✓</span> : <span className="text-[#94A3B8]">&mdash;</span>}
                     </td>
                   ))}
                 </tr>
-                <tr className="border-b border-primary-500/5">
-                  <td className="p-3 text-emerald-400 font-medium">No Test Required</td>
-                  {plans.map(p => (
+                <tr>
+                  <td className="p-3 text-[#34D399] font-semibold">No Test Required</td>
+                  {plans.map((p) => (
                     <td key={p.planId} className="text-center p-3">
-                      {p.noTest ? <span className="text-emerald-400 font-bold">✓</span> : <span className="text-gray-600">&mdash;</span>}
+                      {p.noTest ? <span className="text-[#10B981] font-extrabold">✓</span> : <span className="text-[#94A3B8]">&mdash;</span>}
                     </td>
                   ))}
                 </tr>
-                {/* Price rows */}
-                <tr className="border-t border-primary-500/10">
-                  <td className="p-3 text-gray-400 font-bold">Setup Fee</td>
-                  {plans.map(p => (
-                    <td key={p.planId} className="text-center p-3 font-bold text-gray-300">
+                <tr>
+                  <td className="p-3 text-[#94A3B8] font-bold">Setup Fee</td>
+                  {plans.map((p) => (
+                    <td key={p.planId} className="text-center p-3 font-bold text-white font-mono">
                       {(p.setupFee ?? 0) > 0 ? `$${Number(p.setupFee).toFixed(2)}` : '—'}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="p-3 text-gray-400 font-bold">Monthly</td>
-                  {plans.map(p => (
-                    <td key={p.planId} className="text-center p-3 font-bold text-yellow-400">${Number(p.monthlyPrice ?? p.price ?? 0).toFixed(2)}/mo</td>
+                  <td className="p-3 text-[#94A3B8] font-bold">Monthly</td>
+                  {plans.map((p) => (
+                    <td key={p.planId} className="text-center p-3 font-extrabold text-[#FFD700] font-mono">
+                      ${Number(p.monthlyPrice ?? p.price ?? 0).toFixed(2)}/mo
+                    </td>
                   ))}
                 </tr>
               </tbody>
@@ -400,17 +395,17 @@ const Subscription = () => {
       )}
 
       {/* Trust Badges */}
-      <div className="flex flex-wrap justify-center items-center gap-6 py-8 border-t border-primary-500/10">
-        <div className="flex items-center text-gray-400 text-sm">
-          <svg className="w-5 h-5 mr-2 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
+      <div className="flex flex-wrap justify-center items-center gap-6 py-6 border-t border-[#D4AF37]/20">
+        <div className="flex items-center text-[#94A3B8] text-sm">
+          <svg className="w-5 h-5 mr-2 text-[#FFD700]" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
           Secure Payments
         </div>
-        <div className="flex items-center text-gray-400 text-sm">
-          <svg className="w-5 h-5 mr-2 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" /></svg>
+        <div className="flex items-center text-[#94A3B8] text-sm">
+          <svg className="w-5 h-5 mr-2 text-[#FFD700]" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" /></svg>
           USD Pricing
         </div>
-        <div className="flex items-center text-gray-400 text-sm">
-          <svg className="w-5 h-5 mr-2 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
+        <div className="flex items-center text-[#94A3B8] text-sm">
+          <svg className="w-5 h-5 mr-2 text-[#FFD700]" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
           Cancel Anytime
         </div>
       </div>

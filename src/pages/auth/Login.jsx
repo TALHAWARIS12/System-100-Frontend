@@ -17,9 +17,9 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     const result = await login(formData.email, formData.password);
-    
+
     if (result.success) {
       toast.success('Login successful!');
       navigate('/dashboard');
@@ -29,12 +29,15 @@ const Login = () => {
   };
 
   return (
-    <div className="card p-8">
-      <h2 className="text-2xl font-bold text-white mb-6">Sign In</h2>
-      
-      <form onSubmit={handleSubmit} className="space-y-4">
+    <div className="gold-card p-8">
+      <div className="mb-6">
+        <p className="metric-label mb-1">Member Access</p>
+        <h2 className="text-2xl font-extrabold text-white tracking-tight">Sign In</h2>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
+          <label htmlFor="email" className="block text-xs font-bold uppercase tracking-[0.1em] text-[#E5B83B] mb-2">
             Email Address
           </label>
           <input
@@ -45,16 +48,16 @@ const Login = () => {
             onChange={handleChange}
             required
             className="input"
-            placeholder="you@example.com"
+            placeholder="member@goldcirclecapital.com"
           />
         </div>
 
         <div>
           <div className="flex justify-between items-center mb-2">
-            <label htmlFor="password" className="block text-sm font-medium text-gray-300">
+            <label htmlFor="password" className="block text-xs font-bold uppercase tracking-[0.1em] text-[#E5B83B]">
               Password
             </label>
-            <Link to="/forgot-password" className="text-xs text-amber-400 hover:text-amber-300 font-medium">
+            <Link to="/forgot-password" className="text-xs text-[#E5B83B] hover:text-[#FFD700] font-semibold transition-colors">
               Forgot Password?
             </Link>
           </div>
@@ -73,15 +76,15 @@ const Login = () => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full btn btn-primary"
+          className="w-full btn btn-gold py-3"
         >
           {loading ? 'Signing in...' : 'Sign In'}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-gray-400">
-        Don't have an account?{' '}
-        <Link to="/register" className="text-primary-500 hover:text-primary-400 font-medium">
+      <p className="mt-6 text-center text-sm text-[#94A3B8]">
+        Don&apos;t have an account?{' '}
+        <Link to="/register" className="text-[#E5B83B] hover:text-[#FFD700] font-semibold transition-colors">
           Sign up
         </Link>
       </p>

@@ -7,48 +7,44 @@ const UpsellModal = ({ isOpen, onClose, featureName = 'Unlimited Access' }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-      <div className="relative w-full max-w-lg bg-slate-900 border border-amber-500/30 rounded-2xl p-8 shadow-2xl space-y-6 text-slate-100">
+    <div className="gcc-modal-backdrop" onClick={onClose}>
+      <div
+        className="relative w-full max-w-lg gold-card p-8 space-y-6 text-white shadow-[0_20px_50px_rgba(9,17,36,0.85),0_0_24px_rgba(212,175,55,0.22)]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-white p-2 rounded-lg"
+          aria-label="Close modal"
+          className="absolute top-4 right-4 text-[#94A3B8] hover:text-[#FFD700] p-2 rounded-lg hover:bg-[#D4AF37]/10 transition-colors"
         >
           ✕
         </button>
 
         <div className="text-center space-y-3">
-          <div className="w-16 h-16 bg-gradient-to-br from-amber-500 to-amber-700 rounded-full flex items-center justify-center mx-auto text-3xl shadow-lg shadow-amber-500/20">
+          <div className="w-16 h-16 bg-gradient-to-br from-[#FFD700] via-[#D4AF37] to-[#A37E1E] rounded-full flex items-center justify-center mx-auto text-3xl text-[#091124] shadow-[0_0_28px_rgba(212,175,55,0.4)]">
             ⚡
           </div>
-          <h2 className="text-2xl font-black text-white tracking-tight">
-            Unlock <span className="text-amber-400">UNLIMITED</span> Tier
+          <h2 className="text-2xl font-extrabold text-white tracking-tight">
+            Unlock <span className="text-gold-metallic">UNLIMITED</span> Tier
           </h2>
-          <p className="text-slate-400 text-sm">
+          <p className="text-[#94A3B8] text-sm">
             {featureName} is reserved for Unlimited Tier subscribers. Upgrade now to gain full access to all flagship trading engines.
           </p>
         </div>
 
-        <div className="bg-slate-950/60 rounded-xl p-5 border border-slate-800 space-y-3 text-sm">
-          <div className="flex items-center space-x-3 text-slate-200">
-            <span className="text-amber-400 font-bold">✓</span>
-            <span>Dedicated Gold Scanner Engine (XAU/USD)</span>
-          </div>
-          <div className="flex items-center space-x-3 text-slate-200">
-            <span className="text-amber-400 font-bold">✓</span>
-            <span>Multi-Asset Hub (Forex, BTC, ETH, SOL, XRP, Indices)</span>
-          </div>
-          <div className="flex items-center space-x-3 text-slate-200">
-            <span className="text-amber-400 font-bold">✓</span>
-            <span>15-Minute, 1-Hour & 4-Hour Timeframe Analysis</span>
-          </div>
-          <div className="flex items-center space-x-3 text-slate-200">
-            <span className="text-amber-400 font-bold">✓</span>
-            <span>Educator Multi-TP Trade Plans (TP1, TP2, TP3)</span>
-          </div>
-          <div className="flex items-center space-x-3 text-slate-200">
-            <span className="text-amber-400 font-bold">✓</span>
-            <span>Real-time WebSocket Data & 75%+ Confidence Filter</span>
-          </div>
+        <div className="gcc-well p-5 space-y-3 text-sm">
+          {[
+            'Dedicated Gold Scanner Engine (XAU/USD)',
+            'Multi-Asset Hub (Forex, BTC, ETH, SOL, XRP, Indices)',
+            '15-Minute, 1-Hour & 4-Hour Timeframe Analysis',
+            'Educator Multi-TP Trade Plans (TP1, TP2, TP3)',
+            'Real-time WebSocket Data & 75%+ Confidence Filter',
+          ].map((item) => (
+            <div key={item} className="flex items-center space-x-3 text-[#E2E8F0]">
+              <span className="text-[#FFD700] font-extrabold">✓</span>
+              <span>{item}</span>
+            </div>
+          ))}
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
@@ -57,13 +53,13 @@ const UpsellModal = ({ isOpen, onClose, featureName = 'Unlimited Access' }) => {
               onClose();
               navigate('/subscription');
             }}
-            className="flex-1 py-3.5 px-6 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-extrabold rounded-xl shadow-lg shadow-amber-500/20 transition"
+            className="flex-1 btn btn-gold py-3.5"
           >
             Go Unlimited Now →
           </button>
           <button
             onClick={onClose}
-            className="py-3.5 px-5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl transition"
+            className="btn btn-secondary py-3.5 px-5"
           >
             Maybe Later
           </button>

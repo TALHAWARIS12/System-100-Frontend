@@ -1,15 +1,13 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import api from '../../utils/api';
 import { toast } from 'react-hot-toast';
-import { 
-  UsersIcon, 
-  PlusIcon, 
-  TrashIcon, 
-  MagnifyingGlassIcon, 
+import {
+  PlusIcon,
+  TrashIcon,
+  MagnifyingGlassIcon,
   ArrowPathIcon,
   ExclamationTriangleIcon,
-  XMarkIcon,
-  CheckIcon
+  XMarkIcon
 } from '@heroicons/react/24/outline';
 
 const UserManagement = () => {
@@ -25,19 +23,12 @@ const UserManagement = () => {
     lastName: ''
   });
 
-  // Filtering & Search
-  const [activeTab, setActiveTab] = useState('all'); // 'all', 'inactive', 'active', 'pending', 'suspended'
+  const [activeTab, setActiveTab] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-
-  // Bulk Selection
   const [selectedIds, setSelectedIds] = useState([]);
   const [bulkDeleting, setBulkDeleting] = useState(false);
-
-  // Single Delete Confirmation Modal
   const [userToDelete, setUserToDelete] = useState(null);
   const [singleDeleting, setSingleDeleting] = useState(false);
-
-  // Bulk Delete Confirmation Modal
   const [showBulkConfirm, setShowBulkConfirm] = useState(false);
 
   useEffect(() => {
@@ -66,7 +57,6 @@ const UserManagement = () => {
     }
   };
 
-  // Client-side search filtering
   const filteredUsers = useMemo(() => {
     if (!searchQuery.trim()) return users;
     const q = searchQuery.toLowerCase().trim();
@@ -78,7 +68,6 @@ const UserManagement = () => {
     });
   }, [users, searchQuery]);
 
-  // Handle single delete
   const confirmDeleteUser = async () => {
     if (!userToDelete) return;
     setSingleDeleting(true);
@@ -86,7 +75,6 @@ const UserManagement = () => {
       const res = await api.delete(`/users/${userToDelete.id}`);
       toast.success(res.data.message || `User ${userToDelete.email} deleted successfully`);
       setUserToDelete(null);
-      // Remove from selected list if present
       setSelectedIds((prev) => prev.filter((id) => id !== userToDelete.id));
       await fetchUsers();
     } catch (error) {
@@ -96,7 +84,6 @@ const UserManagement = () => {
     }
   };
 
-  // Handle bulk delete
   const confirmBulkDelete = async () => {
     if (selectedIds.length === 0) return;
     setBulkDeleting(true);
@@ -165,32 +152,32 @@ const UserManagement = () => {
 
   const getMemberStatusBadge = (status = 'pending') => {
     const badges = {
-      approved: 'bg-emerald-950 text-emerald-300 border border-emerald-500/30',
-      active: 'bg-emerald-950 text-emerald-300 border border-emerald-500/30',
-      pending: 'bg-amber-950 text-amber-300 border border-amber-500/30',
-      suspended: 'bg-orange-950 text-orange-300 border border-orange-500/30',
-      revoked: 'bg-rose-950 text-rose-300 border border-rose-500/30'
+      approved: 'bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/35',
+      active: 'bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/35',
+      pending: 'bg-[#D4AF37]/15 text-[#FFD700] border border-[#D4AF37]/40',
+      suspended: 'bg-[#E5B83B]/15 text-[#E5B83B] border border-[#E5B83B]/40',
+      revoked: 'bg-[#EF4444]/15 text-[#F87171] border border-[#EF4444]/40'
     };
-    return badges[status] || 'bg-gray-800 text-gray-300';
+    return badges[status] || 'bg-[#091124]/70 text-[#E2E8F0] border border-[#D4AF37]/20';
   };
 
   const getRoleBadge = (role) => {
     const badges = {
-      admin: 'badge bg-purple-900 text-purple-300',
-      educator: 'badge bg-blue-900 text-blue-300',
-      client: 'badge bg-gray-700 text-gray-300'
+      admin: 'badge badge-gold',
+      educator: 'badge badge-cobalt',
+      client: 'badge badge-secondary'
     };
-    return badges[role] || 'badge';
+    return badges[role] || 'badge badge-secondary';
   };
 
   const getStatusBadge = (status) => {
     const badges = {
       active: 'badge badge-green',
       inactive: 'badge badge-red',
-      cancelled: 'badge badge-yellow',
-      past_due: 'badge badge-yellow'
+      cancelled: 'badge badge-gold',
+      past_due: 'badge badge-gold'
     };
-    return badges[status] || 'badge';
+    return badges[status] || 'badge badge-secondary';
   };
 
   const isAllVisibleSelected =
@@ -200,32 +187,33 @@ const UserManagement = () => {
   if (loading) {
     return (
       <div className="text-center py-12">
-        <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
+        <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-[#D4AF37]/25 border-t-[#FFD700]" />
       </div>
     );
   }
 
   return (
-    <div>
+    <div className="space-y-6 slide-in">
       {/* Header */}
-      <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#D4AF37]/20">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-1">User Management & Access Control</h1>
-          <p className="text-gray-400 text-sm">
+          <p className="metric-label mb-1">Access Governance</p>
+          <h1 className="text-3xl font-extrabold text-white tracking-tight">User Management &amp; Access Control</h1>
+          <p className="text-[#94A3B8] text-sm mt-1">
             Manage member accounts, authorization lists, cleanup inactive users, and concierge password recovery.
           </p>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={() => fetchUsers(true)}
-            className="btn btn-secondary flex items-center gap-2 text-sm"
+            className="btn btn-secondary flex items-center gap-2 text-xs"
             disabled={refreshing}
             title="Refresh Users"
           >
-            <ArrowPathIcon className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
+            <ArrowPathIcon className={`w-4 h-4 text-[#E5B83B] ${refreshing ? 'animate-spin' : ''}`} />
             Refresh
           </button>
-          <button onClick={() => setShowModal(true)} className="btn btn-primary flex items-center gap-2 text-sm">
+          <button onClick={() => setShowModal(true)} className="btn btn-gold flex items-center gap-2 text-xs">
             <PlusIcon className="w-4 h-4 inline" />
             Add Educator
           </button>
@@ -233,75 +221,61 @@ const UserManagement = () => {
       </div>
 
       {/* Tabs & Search Filter Bar */}
-      <div className="card p-4 mb-6 space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          {/* Status Tabs */}
-          <div className="flex flex-wrap gap-2">
+      <div className="card p-4 space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="tab-group">
             <button
               onClick={() => setActiveTab('all')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                activeTab === 'all'
-                  ? 'bg-amber-500 text-black shadow-md'
-                  : 'bg-dark-700 text-gray-300 hover:bg-dark-600'
-              }`}
+              className={`tab-pill !py-1.5 !px-3 text-xs ${activeTab === 'all' ? 'tab-pill-active' : ''}`}
             >
               All Users ({counts.total || users.length})
             </button>
             <button
               onClick={() => setActiveTab('inactive')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
+              className={`tab-pill !py-1.5 !px-3 text-xs ${
                 activeTab === 'inactive'
-                  ? 'bg-rose-500 text-white shadow-md'
-                  : 'bg-rose-950/40 text-rose-300 border border-rose-500/20 hover:bg-rose-950/70'
+                  ? '!bg-[#EF4444]/15 !text-[#F87171] !border-[#EF4444]'
+                  : 'text-[#F87171]/80 hover:text-[#F87171]'
               }`}
             >
               <span>Inactive / None</span>
-              <span className="px-1.5 py-0.2 bg-rose-900/60 text-white text-[10px] rounded-full">
+              <span className="px-1.5 py-0.5 bg-[#EF4444]/20 text-[#F87171] text-[10px] rounded-full font-bold">
                 {counts.inactive || 0}
               </span>
             </button>
             <button
               onClick={() => setActiveTab('active')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
-                activeTab === 'active'
-                  ? 'bg-emerald-500 text-black shadow-md'
-                  : 'bg-dark-700 text-gray-300 hover:bg-dark-600'
-              }`}
+              className={`tab-pill !py-1.5 !px-3 text-xs ${activeTab === 'active' ? 'tab-pill-active' : ''}`}
             >
               <span>Active Subscriptions</span>
-              <span className="px-1.5 py-0.2 bg-dark-800 text-gray-300 text-[10px] rounded-full">
+              <span className="px-1.5 py-0.5 bg-[#10B981]/15 text-[#34D399] text-[10px] rounded-full font-bold">
                 {counts.approved || 0}
               </span>
             </button>
             <button
               onClick={() => setActiveTab('pending')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
-                activeTab === 'pending'
-                  ? 'bg-amber-500 text-black shadow-md'
-                  : 'bg-dark-700 text-gray-300 hover:bg-dark-600'
-              }`}
+              className={`tab-pill !py-1.5 !px-3 text-xs ${activeTab === 'pending' ? 'tab-pill-active' : ''}`}
             >
               <span>Pending Approval</span>
-              <span className="px-1.5 py-0.2 bg-dark-800 text-gray-300 text-[10px] rounded-full">
+              <span className="px-1.5 py-0.5 bg-[#D4AF37]/15 text-[#FFD700] text-[10px] rounded-full font-bold">
                 {counts.pending || 0}
               </span>
             </button>
           </div>
 
-          {/* Search Input */}
           <div className="relative min-w-[260px]">
-            <MagnifyingGlassIcon className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <MagnifyingGlassIcon className="w-4 h-4 text-[#E5B83B] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by email, name..."
-              className="input pl-9 pr-8 py-1.5 text-xs w-full"
+              className="input !pl-9 !pr-8 !py-2 text-xs w-full"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-white"
               >
                 <XMarkIcon className="w-3.5 h-3.5" />
               </button>
@@ -309,21 +283,20 @@ const UserManagement = () => {
           </div>
         </div>
 
-        {/* Bulk Action Bar (When users are selected) */}
         {selectedIds.length > 0 && (
-          <div className="flex items-center justify-between p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-xs">
+          <div className="flex items-center justify-between p-3 bg-[#D4AF37]/10 border border-[#D4AF37]/35 rounded-xl text-xs">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-amber-300">{selectedIds.length} user(s) selected</span>
+              <span className="font-bold text-[#FFD700]">{selectedIds.length} user(s) selected</span>
               <button
                 onClick={() => setSelectedIds([])}
-                className="text-gray-400 hover:text-white underline text-xs ml-2"
+                className="text-[#94A3B8] hover:text-white underline text-xs ml-2"
               >
                 Deselect All
               </button>
             </div>
             <button
               onClick={() => setShowBulkConfirm(true)}
-              className="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-lg flex items-center gap-1.5 shadow transition"
+              className="btn btn-danger !py-1.5 !px-3.5 text-xs flex items-center gap-1.5"
             >
               <TrashIcon className="w-4 h-4 inline" />
               Delete Selected ({selectedIds.length})
@@ -333,44 +306,32 @@ const UserManagement = () => {
       </div>
 
       {/* Users Table */}
-      <div className="card overflow-hidden">
+      <div className="card p-0 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-dark-700">
+          <table className="gcc-table">
+            <thead>
               <tr>
-                <th className="px-4 py-3 text-left w-10">
+                <th className="w-10">
                   <input
                     type="checkbox"
                     checked={isAllVisibleSelected}
                     onChange={handleSelectAll}
-                    className="rounded border-gray-600 text-amber-500 focus:ring-amber-500/30 bg-dark-800 cursor-pointer"
+                    className="rounded border-[#D4AF37]/40 text-[#D4AF37] focus:ring-[#D4AF37]/30 bg-[#091124] cursor-pointer"
                     title="Select / Deselect all visible"
                   />
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                  User
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                  Role
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                  List Access Status
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                  Subscription
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                  Joined
-                </th>
-                <th className="px-4 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">
-                  Actions
-                </th>
+                <th>User</th>
+                <th>Role</th>
+                <th>List Access Status</th>
+                <th>Subscription</th>
+                <th>Joined</th>
+                <th className="text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-dark-700">
+            <tbody>
               {filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-8 text-center text-gray-400 text-sm">
+                  <td colSpan={7} className="px-6 py-10 text-center text-[#94A3B8] text-sm">
                     No users found matching your filters.
                   </td>
                 </tr>
@@ -384,35 +345,30 @@ const UserManagement = () => {
                     user.memberStatus === 'revoked';
 
                   return (
-                    <tr
-                      key={user.id}
-                      className={`hover:bg-dark-700/50 transition ${
-                        isSelected ? 'bg-amber-500/5' : ''
-                      }`}
-                    >
+                    <tr key={user.id} className={isSelected ? 'bg-[#D4AF37]/[0.08]' : ''}>
                       <td className="px-4 py-4 whitespace-nowrap">
                         <input
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelectUser(user.id)}
-                          className="rounded border-gray-600 text-amber-500 focus:ring-amber-500/30 bg-dark-800 cursor-pointer"
+                          className="rounded border-[#D4AF37]/40 text-[#D4AF37] focus:ring-[#D4AF37]/30 bg-[#091124] cursor-pointer"
                         />
                       </td>
                       <td className="px-4 py-4 whitespace-nowrap">
                         <div>
-                          <div className="text-sm font-medium text-white flex items-center gap-2">
+                          <div className="text-sm font-bold text-white flex items-center gap-2">
                             <span>
                               {user.firstName || user.lastName
                                 ? `${user.firstName || ''} ${user.lastName || ''}`.trim()
                                 : 'No Name'}
                             </span>
                             {isInactive && (
-                              <span className="px-1.5 py-0.5 bg-rose-950 text-rose-300 border border-rose-500/30 rounded text-[10px] font-bold">
+                              <span className="badge badge-red !px-2 !py-0.5 !text-[9px]">
                                 Inactive
                               </span>
                             )}
                           </div>
-                          <div className="text-xs text-gray-400 font-mono">{user.email}</div>
+                          <div className="text-xs text-[#94A3B8] font-mono">{user.email}</div>
                         </div>
                       </td>
                       <td className="px-4 py-4 whitespace-nowrap">
@@ -426,21 +382,11 @@ const UserManagement = () => {
                             user.memberStatus
                           )}`}
                         >
-                          <option value="approved" className="bg-slate-900 text-emerald-400">
-                            Approved
-                          </option>
-                          <option value="active" className="bg-slate-900 text-emerald-400">
-                            Active
-                          </option>
-                          <option value="pending" className="bg-slate-900 text-amber-400">
-                            Pending Approval
-                          </option>
-                          <option value="suspended" className="bg-slate-900 text-orange-400">
-                            Suspended
-                          </option>
-                          <option value="revoked" className="bg-slate-900 text-rose-400">
-                            Revoked
-                          </option>
+                          <option value="approved">Approved</option>
+                          <option value="active">Active</option>
+                          <option value="pending">Pending Approval</option>
+                          <option value="suspended">Suspended</option>
+                          <option value="revoked">Revoked</option>
                         </select>
                       </td>
                       <td className="px-4 py-4 whitespace-nowrap">
@@ -448,20 +394,20 @@ const UserManagement = () => {
                           {user.subscriptionStatus} ({user.subscriptionTier || 'none'})
                         </span>
                       </td>
-                      <td className="px-4 py-4 whitespace-nowrap text-xs text-gray-400">
+                      <td className="px-4 py-4 whitespace-nowrap text-xs text-[#94A3B8] font-mono">
                         {new Date(user.createdAt).toLocaleDateString()}
                       </td>
                       <td className="px-4 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
                         <button
                           onClick={() => handleConciergeReset(user.id, user.email)}
-                          className="px-2.5 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded text-xs font-bold transition"
+                          className="px-2.5 py-1.5 bg-[#D4AF37]/12 hover:bg-[#D4AF37]/22 text-[#FFD700] border border-[#D4AF37]/35 rounded-lg text-xs font-bold transition"
                           title="Concierge Password Reset"
                         >
                           🔑 Reset Password
                         </button>
                         <button
                           onClick={() => setUserToDelete(user)}
-                          className="p-1.5 text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 rounded transition inline-block align-middle"
+                          className="p-1.5 text-[#F87171] hover:text-[#EF4444] hover:bg-[#EF4444]/15 rounded-lg transition inline-block align-middle"
                           title="Delete User"
                         >
                           <TrashIcon className="w-5 h-5 inline" />
@@ -478,17 +424,17 @@ const UserManagement = () => {
 
       {/* Single User Delete Confirmation Modal */}
       {userToDelete && (
-        <div className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4">
-          <div className="card max-w-md w-full p-6 border border-rose-500/30">
-            <div className="flex items-center gap-3 mb-4 text-rose-400">
+        <div className="gcc-modal-backdrop" onClick={() => setUserToDelete(null)}>
+          <div className="card max-w-md w-full p-6 border-[#EF4444]/40" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center gap-3 mb-4 text-[#F87171]">
               <ExclamationTriangleIcon className="w-7 h-7 flex-shrink-0" />
-              <h3 className="text-xl font-bold text-white">Delete User Permanently</h3>
+              <h3 className="text-xl font-extrabold text-white">Delete User Permanently</h3>
             </div>
-            <p className="text-sm text-gray-300 mb-3">
+            <p className="text-sm text-[#E2E8F0] mb-3">
               Are you sure you want to permanently delete user{' '}
-              <span className="font-bold text-amber-300 font-mono">{userToDelete.email}</span>?
+              <span className="font-bold text-[#FFD700] font-mono">{userToDelete.email}</span>?
             </p>
-            <p className="text-xs text-gray-400 mb-6 bg-dark-700/60 p-3 rounded border border-dark-600">
+            <p className="text-xs text-[#94A3B8] mb-6 gcc-well p-3">
               ⚠️ This will cleanly remove all associated personal data (chat messages, trade journals, notifications, referrals, etc.). This action cannot be undone.
             </p>
             <div className="flex items-center justify-end gap-3">
@@ -504,7 +450,7 @@ const UserManagement = () => {
                 type="button"
                 onClick={confirmDeleteUser}
                 disabled={singleDeleting}
-                className="btn bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-2"
+                className="btn btn-danger text-xs flex items-center gap-2"
               >
                 {singleDeleting ? (
                   <>
@@ -525,17 +471,17 @@ const UserManagement = () => {
 
       {/* Bulk Delete Confirmation Modal */}
       {showBulkConfirm && (
-        <div className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4">
-          <div className="card max-w-md w-full p-6 border border-rose-500/30">
-            <div className="flex items-center gap-3 mb-4 text-rose-400">
+        <div className="gcc-modal-backdrop" onClick={() => setShowBulkConfirm(false)}>
+          <div className="card max-w-md w-full p-6 border-[#EF4444]/40" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center gap-3 mb-4 text-[#F87171]">
               <ExclamationTriangleIcon className="w-7 h-7 flex-shrink-0" />
-              <h3 className="text-xl font-bold text-white">Bulk Delete {selectedIds.length} Users</h3>
+              <h3 className="text-xl font-extrabold text-white">Bulk Delete {selectedIds.length} Users</h3>
             </div>
-            <p className="text-sm text-gray-300 mb-3">
+            <p className="text-sm text-[#E2E8F0] mb-3">
               Are you sure you want to permanently delete all{' '}
-              <span className="font-bold text-amber-300">{selectedIds.length} selected users</span>?
+              <span className="font-bold text-[#FFD700]">{selectedIds.length} selected users</span>?
             </p>
-            <p className="text-xs text-gray-400 mb-6 bg-dark-700/60 p-3 rounded border border-dark-600">
+            <p className="text-xs text-[#94A3B8] mb-6 gcc-well p-3">
               ⚠️ All associated user records will be cascaded and cleaned up safely. Master admin and your own account will be protected.
             </p>
             <div className="flex items-center justify-end gap-3">
@@ -551,7 +497,7 @@ const UserManagement = () => {
                 type="button"
                 onClick={confirmBulkDelete}
                 disabled={bulkDeleting}
-                className="btn bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-2"
+                className="btn btn-danger text-xs flex items-center gap-2"
               >
                 {bulkDeleting ? (
                   <>
@@ -572,14 +518,14 @@ const UserManagement = () => {
 
       {/* Create Educator Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="card p-8 max-w-md w-full mx-4">
-            <h2 className="text-2xl font-bold text-white mb-6">Create Educator Account</h2>
+        <div className="gcc-modal-backdrop" onClick={() => setShowModal(false)}>
+          <div className="gold-card p-8 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-2xl font-extrabold text-white mb-6">Create Educator Account</h2>
 
             <form onSubmit={createEducator} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">First Name</label>
+                  <label className="block metric-label !text-[10px] mb-1.5">First Name</label>
                   <input
                     type="text"
                     value={newEducator.firstName}
@@ -589,7 +535,7 @@ const UserManagement = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Last Name</label>
+                  <label className="block metric-label !text-[10px] mb-1.5">Last Name</label>
                   <input
                     type="text"
                     value={newEducator.lastName}
@@ -601,7 +547,7 @@ const UserManagement = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                <label className="block metric-label !text-[10px] mb-1.5">Email</label>
                 <input
                   type="email"
                   value={newEducator.email}
@@ -612,7 +558,7 @@ const UserManagement = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Password</label>
+                <label className="block metric-label !text-[10px] mb-1.5">Password</label>
                 <input
                   type="password"
                   value={newEducator.password}
@@ -623,15 +569,11 @@ const UserManagement = () => {
                 />
               </div>
 
-              <div className="flex space-x-4 pt-4">
-                <button type="submit" className="btn btn-primary flex-1">
+              <div className="flex space-x-3 pt-4">
+                <button type="submit" className="btn btn-gold flex-1">
                   Create Educator
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  className="btn btn-secondary flex-1"
-                >
+                <button type="button" onClick={() => setShowModal(false)} className="btn btn-secondary flex-1">
                   Cancel
                 </button>
               </div>

@@ -4,6 +4,7 @@ import { CheckCircleIcon } from '@heroicons/react/24/outline';
 import { toast } from 'react-hot-toast';
 import useAuthStore from '../store/authStore';
 import api from '../utils/api';
+import StatusBadge from '../components/StatusBadge';
 
 const SubscriptionSuccess = () => {
   const navigate = useNavigate();
@@ -19,27 +20,23 @@ const SubscriptionSuccess = () => {
   const verifyPayment = async () => {
     try {
       const sessionId = searchParams.get('session_id');
-      
+
       if (!sessionId) {
         toast.error('Invalid session');
         navigate('/subscription');
         return;
       }
 
-      // Verify the session with backend
       const response = await api.post('/subscriptions/verify-session', { sessionId });
-      
+
       if (response.data.success) {
-        // Refresh user from backend to get updated subscription status
         await fetchUser();
         setVerified(true);
         toast.success('Subscription activated successfully!');
       }
     } catch (error) {
       console.error('Verification error:', error);
-      // Still show success even if verification fails (payment was processed)
       setVerified(true);
-      // Try to refresh user anyway
       await fetchUser();
     } finally {
       setLoading(false);
@@ -49,53 +46,59 @@ const SubscriptionSuccess = () => {
   if (loading) {
     return (
       <div className="max-w-md mx-auto text-center py-12">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500 mx-auto"></div>
-        <p className="text-gray-400 mt-4">Verifying payment...</p>
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#D4AF37]/25 border-t-[#FFD700] mx-auto" />
+        <p className="text-[#94A3B8] mt-4">Verifying payment...</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-md mx-auto">
-      <div className="card p-8 text-center">
-        <CheckCircleIcon className="w-16 h-16 text-green-500 mx-auto mb-6" />
-        
-        <h1 className="text-3xl font-bold text-white mb-2">Payment Successful!</h1>
-        <p className="text-gray-400 mb-8">
-          Your subscription has been activated. You now have access to all premium features.
+    <div className="max-w-md mx-auto py-6 slide-in">
+      <div className="gold-card p-8 text-center">
+        <div className="w-16 h-16 rounded-full bg-[#10B981]/15 border border-[#10B981]/40 flex items-center justify-center mx-auto mb-5 shadow-[0_0_24px_rgba(16,185,129,0.25)]">
+          <CheckCircleIcon className="w-10 h-10 text-[#10B981]" />
+        </div>
+
+        <div className="mb-4">
+          <StatusBadge variant="success">Subscription activated successfully!</StatusBadge>
+        </div>
+
+        <h1 className="text-3xl font-extrabold text-white mb-2">Payment Successful!</h1>
+        <p className="text-[#94A3B8] text-sm mb-8">
+          Your Gold Circle membership is now active. You have full access to all institutional features.
         </p>
 
-        <div className="space-y-2 mb-8 text-left bg-gray-800 p-4 rounded-lg">
-          <p className="text-gray-300">
-            <span className="text-gray-400">Status:</span>
-            <span className="text-green-500 ml-2">✓ Active</span>
+        <div className="space-y-2.5 mb-8 text-left gcc-well p-4 text-sm">
+          <p className="flex justify-between">
+            <span className="text-[#94A3B8]">Status</span>
+            <span className="text-[#34D399] font-bold">✓ Active</span>
           </p>
-          <p className="text-gray-300">
-            <span className="text-gray-400">Plan:</span>
-            <span className="text-white ml-2">Premium ($49/month)</span>
+          <p className="flex justify-between">
+            <span className="text-[#94A3B8]">Plan</span>
+            <span className="text-[#FFD700] font-bold">Gold Circle Membership</span>
           </p>
-          <p className="text-gray-300">
-            <span className="text-gray-400">Access:</span>
-            <span className="text-white ml-2">Full Platform Features</span>
+          <p className="flex justify-between">
+            <span className="text-[#94A3B8]">Access</span>
+            <span className="text-white font-semibold">Full Platform Features</span>
           </p>
         </div>
 
         <div className="space-y-3">
           <button
             onClick={() => navigate('/dashboard')}
-            className="btn btn-primary w-full"
+            className="btn btn-gold w-full py-3"
           >
             Go to Dashboard
           </button>
           <button
             onClick={() => navigate('/subscription')}
-            className="btn btn-secondary w-full"
+            className="btn btn-secondary w-full py-3"
           >
             Manage Subscription
           </button>
         </div>
 
-        <p className="text-sm text-gray-500 mt-6">
+        <p className="text-xs text-[#94A3B8] mt-6">
           A confirmation email has been sent to your email address.
         </p>
       </div>

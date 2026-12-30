@@ -29,7 +29,7 @@ const ResetPassword = () => {
     setLoading(true);
     try {
       const res = await api.post(`/auth/reset-password/${token}`, { password });
-      
+
       if (res.data.token) {
         localStorage.setItem('token', res.data.token);
         localStorage.setItem('user', JSON.stringify(res.data.user));
@@ -49,20 +49,20 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="w-full max-w-md p-8 bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-800 shadow-2xl">
+    <div className="gold-card p-8 w-full">
       <div className="text-center mb-8">
-        <div className="w-16 h-16 bg-amber-500/10 border border-amber-500/30 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+        <div className="w-16 h-16 bg-[#D4AF37]/10 border border-[#D4AF37]/35 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl shadow-[0_0_20px_rgba(212,175,55,0.2)]">
           🔑
         </div>
-        <h2 className="text-3xl font-extrabold text-white tracking-tight">Create New Password</h2>
-        <p className="text-slate-400 text-sm mt-2">
+        <h2 className="text-2xl font-extrabold text-white tracking-tight">Create New Password</h2>
+        <p className="text-[#94A3B8] text-sm mt-2">
           Enter a new secure password for your Gold Circle Capital account.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-slate-300 mb-2">
+          <label htmlFor="password" className="block text-xs font-bold uppercase tracking-[0.1em] text-[#E5B83B] mb-2">
             New Password
           </label>
           <input
@@ -73,12 +73,12 @@ const ResetPassword = () => {
             placeholder="At least 8 characters"
             required
             minLength={8}
-            className="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
+            className="input"
           />
         </div>
 
         <div>
-          <label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-300 mb-2">
+          <label htmlFor="confirmPassword" className="block text-xs font-bold uppercase tracking-[0.1em] text-[#E5B83B] mb-2">
             Confirm New Password
           </label>
           <input
@@ -89,24 +89,24 @@ const ResetPassword = () => {
             placeholder="Repeat new password"
             required
             minLength={8}
-            className="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
+            className="input"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 px-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold rounded-lg shadow-lg shadow-amber-500/20 disabled:opacity-50 transition duration-200 flex items-center justify-center space-x-2"
+          className="w-full btn btn-gold py-3"
         >
           {loading ? (
-            <div className="w-5 h-5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+            <div className="w-5 h-5 border-2 border-[#091124] border-t-transparent rounded-full animate-spin" />
           ) : (
-            <span>Update Password & Login</span>
+            <span>Update Password &amp; Login</span>
           )}
         </button>
 
         <div className="text-center pt-2">
-          <Link to="/login" className="text-sm text-amber-400 hover:text-amber-300 font-medium">
+          <Link to="/login" className="text-sm text-[#E5B83B] hover:text-[#FFD700] font-semibold transition-colors">
             ← Back to Login
           </Link>
         </div>

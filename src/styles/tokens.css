@@ -1,0 +1,97 @@
+/* ============================================================================
+ * GOLD CIRCLE CAPITAL — CANONICAL DESIGN TOKENS
+ * Royal Cobalt Navy & Brushed Metallic Gold Visual System
+ * Reference Tokens: 10697003804087396939.jpg & ab10ad-0-draft.jpg
+ * ============================================================================ */
+
+:root {
+  /* ---- 1. PRIMARY BACKGROUNDS (Deep Royal / Cobalt Navy) ---- */
+  --gcc-bg-base: #091124;
+  --gcc-bg-mid: #0C1632;
+  --gcc-bg-elevated: #0E1A3C;
+  --gcc-bg-gradient: linear-gradient(145deg, #091124 0%, #0C1632 48%, #0E1A3C 100%);
+  --gcc-bg-ambient:
+    radial-gradient(circle at 14% 8%, rgba(27, 61, 138, 0.32) 0%, transparent 45%),
+    radial-gradient(circle at 86% 18%, rgba(212, 175, 55, 0.08) 0%, transparent 38%),
+    radial-gradient(circle at 78% 88%, rgba(27, 61, 138, 0.24) 0%, transparent 50%),
+    linear-gradient(145deg, #091124 0%, #0C1632 48%, #0E1A3C 100%);
+
+  /* ---- 2. CORE BRAND BLUE (Vivid Royal Cobalt Blue) ---- */
+  --gcc-brand-cobalt: #1B3D8A;
+  --gcc-brand-cobalt-rgb: 27, 61, 138;
+  --gcc-brand-cobalt-hover: #234CA8;
+  --gcc-brand-cobalt-soft: rgba(27, 61, 138, 0.35);
+  --gcc-brand-cobalt-glow: rgba(27, 61, 138, 0.25);
+
+  /* ---- 3. SURFACES & GLASSMORPHISM (Dark Sapphire-Cobalt) ---- */
+  --gcc-surface-solid: #13224B;
+  --gcc-surface-rgb: 19, 34, 75;
+  --gcc-surface-glass: rgba(19, 34, 75, 0.75);
+  --gcc-surface-glass-hover: rgba(19, 34, 75, 0.86);
+  --gcc-surface-elevated: rgba(19, 34, 75, 0.92);
+  --gcc-surface-sidebar-top: #0A132B;
+  --gcc-surface-sidebar-bottom: #0D1938;
+  --gcc-surface-sidebar: linear-gradient(180deg, #0A132B 0%, #0D1938 100%);
+  --gcc-surface-header: rgba(10, 19, 43, 0.86);
+  --gcc-surface-recessed: rgba(9, 17, 36, 0.68);
+  --gcc-surface-overlay: rgba(6, 11, 24, 0.78);
+  --gcc-glass-blur: 16px;
+  --gcc-sidebar-width: 272px;
+  --gcc-border-sidebar: rgba(212, 175, 55, 0.15);
+
+  /* ---- 4. ACCENT GOLD (Brushed Metallic Gold) ---- */
+  --gcc-gold-primary: #D4AF37;
+  --gcc-gold-primary-rgb: 212, 175, 55;
+  --gcc-gold-highlight: #FFD700;
+  --gcc-gold-highlight-rgb: 255, 215, 0;
+  --gcc-gold-muted: #E5B83B;
+  --gcc-gold-deep: #A37E1E;
+  --gcc-gold-champagne: #F5DC86;
+  --gcc-gold-gradient: linear-gradient(135deg, #FFD700 0%, #E5B83B 32%, #D4AF37 68%, #A37E1E 100%);
+  --gcc-gold-gradient-text: linear-gradient(120deg, #FFF2B2 0%, #FFD700 28%, #E5B83B 58%, #D4AF37 85%, #A37E1E 100%);
+  --gcc-gold-surface-subtle: rgba(212, 175, 55, 0.08);
+  --gcc-gold-surface-hover: rgba(212, 175, 55, 0.14);
+
+  /* ---- 5. CARD & CONTROL BORDERS ---- */
+  --gcc-border-subtle: rgba(212, 175, 55, 0.14);
+  --gcc-border-card: rgba(212, 175, 55, 0.22);
+  --gcc-border-hover: rgba(212, 175, 55, 0.40);
+  --gcc-border-active: #D4AF37;
+  --gcc-border-cobalt: rgba(27, 61, 138, 0.55);
+
+  /* ---- 6. TYPOGRAPHY COLORS (WCAG AA/AAA Verified) ---- */
+  --gcc-text-primary: #FFFFFF;        /* 14.7:1 on #13224B, 18.5:1 on #091124 */
+  --gcc-text-body: #E2E8F0;           /* 11.9:1 on #13224B */
+  --gcc-text-gold: #E5B83B;           /* 8.2:1 on #13224B, 9.7:1 on #091124 */
+  --gcc-text-gold-bright: #FFD700;    /* 10.7:1 on #13224B */
+  --gcc-text-secondary: #94A3B8;      /* 6.1:1 on #13224B, 7.3:1 on #091124 */
+  --gcc-text-on-gold: #091124;        /* 8.5:1 on #D4AF37, 13.6:1 on #FFD700 */
+
+  /* ---- 7. STATUS INDICATORS ---- */
+  --gcc-status-success: #10B981;
+  --gcc-status-success-rgb: 16, 185, 129;
+  --gcc-status-success-text: #34D399; /* 7.6:1 on #13224B */
+  --gcc-status-danger: #EF4444;
+  --gcc-status-danger-rgb: 239, 68, 68;
+  --gcc-status-danger-text: #F87171;  /* 5.8:1 on #13224B */
+  --gcc-status-warning: #FFD700;
+  --gcc-status-warning-rgb: 255, 215, 0;
+  --gcc-status-info: #60A5FA;
+
+  /* ---- 8. ELEVATION & GLOW SHADOWS ---- */
+  --gcc-shadow-card: 0 4px 20px rgba(27, 61, 138, 0.25), 0 0 1px rgba(212, 175, 55, 0.15);
+  --gcc-shadow-card-hover: 0 10px 30px rgba(27, 61, 138, 0.36), 0 0 18px rgba(212, 175, 55, 0.18);
+  --gcc-shadow-nav-active: 0 0 16px rgba(212, 175, 55, 0.14), inset 0 0 12px rgba(212, 175, 55, 0.06);
+  --gcc-shadow-gold-btn: 0 4px 20px rgba(212, 175, 55, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --gcc-shadow-gold-btn-hover: 0 6px 28px rgba(255, 215, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --gcc-shadow-focus: 0 0 0 3px rgba(212, 175, 55, 0.20), 0 0 14px rgba(212, 175, 55, 0.16);
+
+  /* ---- 9. TYPOGRAPHY & GEOMETRY ---- */
+  --gcc-font-sans: 'Plus Jakarta Sans', 'Inter', 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --gcc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --gcc-radius-sm: 8px;
+  --gcc-radius-card: 12px;
+  --gcc-radius-lg: 16px;
+  --gcc-radius-pill: 9999px;
+  --gcc-transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}

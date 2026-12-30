@@ -87,11 +87,11 @@ const TradeManagement = () => {
   const populateFromSignal = (signal) => {
     const assetUpper = (signal.pair || '').toUpperCase();
     let detectedCat = 'forex';
-    if (['BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'ADA', 'BNB', 'LTC'].some(c => assetUpper.includes(c))) {
+    if (['BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'ADA', 'BNB', 'LTC'].some((c) => assetUpper.includes(c))) {
       detectedCat = 'crypto';
-    } else if (['US30', 'NAS100', 'SPX', 'DJI'].some(i => assetUpper.includes(i))) {
+    } else if (['US30', 'NAS100', 'SPX', 'DJI'].some((i) => assetUpper.includes(i))) {
       detectedCat = 'indices';
-    } else if (['XAU', 'XAG'].some(m => assetUpper.includes(m))) {
+    } else if (['XAU', 'XAG'].some((m) => assetUpper.includes(m))) {
       detectedCat = 'commodities';
     }
 
@@ -113,7 +113,7 @@ const TradeManagement = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     try {
       if (editingTrade) {
         await api.put(`/trades/${editingTrade.id}`, formData);
@@ -122,7 +122,7 @@ const TradeManagement = () => {
         await api.post('/trades', formData);
         toast.success('Trade created successfully');
       }
-      
+
       setShowModal(false);
       fetchTrades();
     } catch (error) {
@@ -156,7 +156,7 @@ const TradeManagement = () => {
       await api.post(`/trades/${tradeId}/close`, {
         closePrice: parseFloat(closePrice),
         result,
-        pips: 0 // Calculate separately if needed
+        pips: 0
       });
       toast.success('Trade closed successfully');
       fetchTrades();
@@ -168,19 +168,20 @@ const TradeManagement = () => {
   if (loading) {
     return (
       <div className="text-center py-12">
-        <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
+        <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-[#D4AF37]/25 border-t-[#FFD700]" />
       </div>
     );
   }
 
   return (
-    <div>
-      <div className="mb-8 flex items-center justify-between">
+    <div className="space-y-6 slide-in">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#D4AF37]/20">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">Trade Management</h1>
-          <p className="text-gray-400">Create and manage your trade signals</p>
+          <p className="metric-label mb-1">Signal Publishing</p>
+          <h1 className="text-3xl font-extrabold text-white tracking-tight">Trade Management</h1>
+          <p className="text-[#94A3B8] text-sm mt-1">Create, edit, and close institutional trade ideas</p>
         </div>
-        <button onClick={() => handleOpenModal()} className="btn btn-primary">
+        <button onClick={() => handleOpenModal()} className="btn btn-gold">
           <PlusIcon className="w-5 h-5 mr-2 inline" />
           New Trade
         </button>
@@ -190,43 +191,41 @@ const TradeManagement = () => {
       <div className="space-y-4">
         {trades.map((trade) => (
           <div key={trade.id} className="card p-6">
-            <div className="flex items-start justify-between mb-4">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
               <div className="flex-1">
-                <div className="flex items-center mb-2">
-                  <h3 className="text-2xl font-bold text-white mr-3">{trade.asset}</h3>
-                  <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                    trade.direction === 'buy' ? 'bg-green-900 text-green-300' : 'bg-red-900 text-red-300'
-                  }`}>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <h3 className="text-2xl font-extrabold text-white">{trade.asset}</h3>
+                  <span className={`badge ${trade.direction === 'buy' ? 'badge-green' : 'badge-red'}`}>
                     {trade.direction.toUpperCase()}
                   </span>
-                  <span className="ml-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-900/60 text-blue-300 border border-blue-700/50 uppercase">
+                  <span className="badge badge-cobalt !text-[10px]">
                     {trade.timeframe || '1h'}
                   </span>
                   {trade.category && (
-                    <span className="ml-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-900/60 text-purple-300 border border-purple-700/50 uppercase">
+                    <span className="badge badge-gold !text-[10px]">
                       {trade.category}
                     </span>
                   )}
                   {!trade.isVisible && (
-                    <span className="ml-2 badge badge-yellow">Hidden</span>
+                    <span className="badge badge-secondary !text-[10px]">Hidden</span>
                   )}
                 </div>
-                <p className="text-sm text-gray-400">
+                <p className="text-xs text-[#94A3B8] font-mono">
                   {format(new Date(trade.createdAt), 'MMM dd, yyyy HH:mm')}
                 </p>
               </div>
-              
+
               <div className="flex items-center space-x-2">
                 <span className={`badge ${
                   trade.status === 'active' ? 'badge-green' :
-                  trade.status === 'closed' ? 'badge-blue' : 'badge-red'
+                  trade.status === 'closed' ? 'badge-cobalt' : 'badge-red'
                 }`}>
                   {trade.status}
                 </span>
                 {trade.result && trade.result !== 'pending' && (
                   <span className={`badge ${
                     trade.result === 'win' ? 'badge-green' :
-                    trade.result === 'loss' ? 'badge-red' : 'badge-yellow'
+                    trade.result === 'loss' ? 'badge-red' : 'badge-gold'
                   }`}>
                     {trade.result}
                   </span>
@@ -234,30 +233,30 @@ const TradeManagement = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 gcc-well p-4">
               <div>
-                <p className="text-xs text-gray-400 mb-1">Entry</p>
-                <p className="text-lg font-semibold text-white">
+                <p className="metric-label !text-[10px] mb-1">Entry</p>
+                <p className="text-lg font-extrabold text-white font-mono tabular-nums">
                   {parseFloat(trade.entry) >= 100 ? parseFloat(trade.entry).toFixed(2) : parseFloat(trade.entry).toFixed(5)}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-gray-400 mb-1">Stop Loss</p>
-                <p className="text-lg font-semibold text-red-400">
+                <p className="text-[10px] text-[#F87171] font-bold uppercase tracking-wider mb-1">Stop Loss</p>
+                <p className="text-lg font-extrabold text-[#F87171] font-mono tabular-nums">
                   {parseFloat(trade.stopLoss) >= 100 ? parseFloat(trade.stopLoss).toFixed(2) : parseFloat(trade.stopLoss).toFixed(5)}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-gray-400 mb-1">Take Profit</p>
-                <p className="text-lg font-semibold text-green-400">
+                <p className="text-[10px] text-[#34D399] font-bold uppercase tracking-wider mb-1">Take Profit</p>
+                <p className="text-lg font-extrabold text-[#34D399] font-mono tabular-nums">
                   {parseFloat(trade.takeProfit) >= 100 ? parseFloat(trade.takeProfit).toFixed(2) : parseFloat(trade.takeProfit).toFixed(5)}
                 </p>
               </div>
               {trade.pips && (
                 <div>
-                  <p className="text-xs text-gray-400 mb-1">Pips</p>
-                  <p className={`text-lg font-semibold ${
-                    parseFloat(trade.pips) >= 0 ? 'text-green-400' : 'text-red-400'
+                  <p className="metric-label !text-[10px] mb-1">Pips</p>
+                  <p className={`text-lg font-extrabold font-mono tabular-nums ${
+                    parseFloat(trade.pips) >= 0 ? 'text-[#34D399]' : 'text-[#F87171]'
                   }`}>
                     {trade.pips > 0 ? '+' : ''}{parseFloat(trade.pips).toFixed(1)}
                   </p>
@@ -266,32 +265,23 @@ const TradeManagement = () => {
             </div>
 
             {trade.notes && (
-              <div className="mb-4 p-3 bg-dark-700 rounded-lg">
-                <p className="text-sm text-gray-300">{trade.notes}</p>
+              <div className="mb-4 p-3.5 gcc-well">
+                <p className="text-sm text-[#E2E8F0]">{trade.notes}</p>
               </div>
             )}
 
-            <div className="flex items-center space-x-2 pt-4 border-t border-dark-700">
+            <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[#D4AF37]/15">
               {trade.status === 'active' && (
-                <button
-                  onClick={() => handleCloseTrade(trade.id)}
-                  className="btn btn-secondary text-sm"
-                >
+                <button onClick={() => handleCloseTrade(trade.id)} className="btn btn-gold-secondary text-xs">
                   Close Trade
                 </button>
               )}
-              <button
-                onClick={() => handleOpenModal(trade)}
-                className="btn btn-secondary text-sm"
-              >
-                <PencilIcon className="w-4 h-4 mr-1 inline" />
+              <button onClick={() => handleOpenModal(trade)} className="btn btn-secondary text-xs">
+                <PencilIcon className="w-4 h-4 mr-1.5 inline" />
                 Edit
               </button>
-              <button
-                onClick={() => handleDelete(trade.id)}
-                className="btn btn-danger text-sm"
-              >
-                <TrashIcon className="w-4 h-4 mr-1 inline" />
+              <button onClick={() => handleDelete(trade.id)} className="btn btn-danger text-xs">
+                <TrashIcon className="w-4 h-4 mr-1.5 inline" />
                 Delete
               </button>
             </div>
@@ -300,9 +290,9 @@ const TradeManagement = () => {
 
         {trades.length === 0 && (
           <div className="card p-12 text-center">
-            <h3 className="text-xl font-semibold text-white mb-2">No Trades Yet</h3>
-            <p className="text-gray-400 mb-4">Create your first trade signal</p>
-            <button onClick={() => handleOpenModal()} className="btn btn-primary">
+            <h3 className="text-xl font-extrabold text-white mb-2">No Trades Yet</h3>
+            <p className="text-[#94A3B8] mb-5">Create your first institutional trade signal</p>
+            <button onClick={() => handleOpenModal()} className="btn btn-gold">
               Create Trade
             </button>
           </div>
@@ -311,37 +301,36 @@ const TradeManagement = () => {
 
       {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="card p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="gcc-modal-backdrop" onClick={() => setShowModal(false)}>
+          <div className="gold-card p-6 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-white">
+              <h2 className="text-2xl font-extrabold text-white">
                 {editingTrade ? 'Edit Trade' : 'Create New Trade'}
               </h2>
-              <button onClick={() => setShowModal(false)} className="text-gray-400 hover:text-white">
+              <button onClick={() => setShowModal(false)} className="text-[#94A3B8] hover:text-[#FFD700] p-1">
                 <XMarkIcon className="w-6 h-6" />
               </button>
             </div>
 
-            {/* Available Signals - DYNAMIC */}
             {!editingTrade && signals.length > 0 && (
-              <div className="mb-6 p-4 bg-dark-700 rounded-lg border border-primary-500/30">
+              <div className="mb-6 p-4 gcc-well border-[#D4AF37]/30">
                 <div className="flex items-center mb-3">
-                  <SparklesIcon className="w-5 h-5 text-primary-400 mr-2" />
-                  <h3 className="text-sm font-semibold text-primary-400">Quick Select from Signals</h3>
+                  <SparklesIcon className="w-5 h-5 text-[#FFD700] mr-2" />
+                  <h3 className="metric-label">Quick Select from Scanner Signals</h3>
                 </div>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {signals.slice(0, 4).map((signal) => (
                     <button
                       key={signal.id}
                       type="button"
                       onClick={() => populateFromSignal(signal)}
-                      className="p-3 bg-dark-600 hover:bg-dark-500 border border-dark-500 hover:border-primary-500 rounded text-left transition-all text-sm"
+                      className="p-3 bg-[#13224B]/70 hover:bg-[#D4AF37]/10 border border-[#D4AF37]/20 hover:border-[#D4AF37] rounded-lg text-left transition-all text-sm"
                     >
-                      <div className="font-semibold text-white">{signal.pair}</div>
-                      <div className="text-xs text-gray-400">
+                      <div className="font-extrabold text-white">{signal.pair}</div>
+                      <div className="text-xs text-[#94A3B8] font-mono">
                         {signal.signalType.toUpperCase()} @ {parseFloat(signal.entry).toFixed(2)}
                       </div>
-                      <div className="text-xs text-primary-400">
+                      <div className="text-xs text-[#E5B83B] font-semibold mt-0.5">
                         {signal.strategyName}
                       </div>
                     </button>
@@ -349,11 +338,11 @@ const TradeManagement = () => {
                 </div>
               </div>
             )}
-            
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Asset / Pair</label>
+                  <label className="block metric-label !text-[10px] mb-1.5">Asset / Pair</label>
                   <input
                     type="text"
                     value={formData.asset}
@@ -365,7 +354,7 @@ const TradeManagement = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Category</label>
+                  <label className="block metric-label !text-[10px] mb-1.5">Category</label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
@@ -381,7 +370,7 @@ const TradeManagement = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Direction</label>
+                  <label className="block metric-label !text-[10px] mb-1.5">Direction</label>
                   <select
                     value={formData.direction}
                     onChange={(e) => setFormData({ ...formData, direction: e.target.value })}
@@ -393,7 +382,7 @@ const TradeManagement = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Timeframe</label>
+                  <label className="block metric-label !text-[10px] mb-1.5">Timeframe</label>
                   <select
                     value={formData.timeframe}
                     onChange={(e) => setFormData({ ...formData, timeframe: e.target.value })}
@@ -409,37 +398,37 @@ const TradeManagement = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Entry Price</label>
+                  <label className="block metric-label !text-[10px] mb-1.5">Entry Price</label>
                   <input
                     type="number"
                     step="any"
                     value={formData.entry}
                     onChange={(e) => setFormData({ ...formData, entry: e.target.value })}
-                    className="input"
+                    className="input font-mono"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Stop Loss</label>
+                  <label className="block metric-label !text-[10px] mb-1.5">Stop Loss</label>
                   <input
                     type="number"
                     step="any"
                     value={formData.stopLoss}
                     onChange={(e) => setFormData({ ...formData, stopLoss: e.target.value })}
-                    className="input"
+                    className="input font-mono"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Take Profit 1</label>
+                  <label className="block metric-label !text-[10px] mb-1.5">Take Profit 1</label>
                   <input
                     type="number"
                     step="any"
                     value={formData.takeProfit}
                     onChange={(e) => setFormData({ ...formData, takeProfit: e.target.value })}
-                    className="input"
+                    className="input font-mono"
                     required
                   />
                 </div>
@@ -447,30 +436,30 @@ const TradeManagement = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Take Profit 2 (Optional)</label>
+                  <label className="block metric-label !text-[10px] mb-1.5">Take Profit 2 (Optional)</label>
                   <input
                     type="number"
                     step="any"
                     value={formData.takeProfit2}
                     onChange={(e) => setFormData({ ...formData, takeProfit2: e.target.value })}
-                    className="input"
+                    className="input font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Take Profit 3 (Optional)</label>
+                  <label className="block metric-label !text-[10px] mb-1.5">Take Profit 3 (Optional)</label>
                   <input
                     type="number"
                     step="any"
                     value={formData.takeProfit3}
                     onChange={(e) => setFormData({ ...formData, takeProfit3: e.target.value })}
-                    className="input"
+                    className="input font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Notes (Optional)</label>
+                <label className="block metric-label !text-[10px] mb-1.5">Notes (Optional)</label>
                 <textarea
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
@@ -486,22 +475,18 @@ const TradeManagement = () => {
                   id="isVisible"
                   checked={formData.isVisible}
                   onChange={(e) => setFormData({ ...formData, isVisible: e.target.checked })}
-                  className="w-4 h-4 text-primary-600 bg-dark-700 border-dark-600 rounded focus:ring-primary-500"
+                  className="w-4 h-4 text-[#D4AF37] bg-[#091124] border-[#D4AF37]/40 rounded focus:ring-[#D4AF37]"
                 />
-                <label htmlFor="isVisible" className="ml-2 text-sm text-gray-300">
+                <label htmlFor="isVisible" className="ml-2 text-sm text-[#E2E8F0]">
                   Visible to users
                 </label>
               </div>
 
-              <div className="flex space-x-4 pt-4">
-                <button type="submit" className="btn btn-primary flex-1">
+              <div className="flex space-x-3 pt-4">
+                <button type="submit" className="btn btn-gold flex-1">
                   {editingTrade ? 'Update Trade' : 'Create Trade'}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  className="btn btn-secondary flex-1"
-                >
+                <button type="button" onClick={() => setShowModal(false)} className="btn btn-secondary flex-1">
                   Cancel
                 </button>
               </div>

@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../../utils/api';
-import { ChartBarIcon, SignalIcon, CheckCircleIcon, XCircleIcon, BellAlertIcon } from '@heroicons/react/24/outline';
+import { ChartBarIcon, SignalIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
 import SignalBroadcast from '../../components/SignalBroadcast';
+import GoldSparkline from '../../components/GoldSparkline';
 
 const EducatorDashboard = () => {
   const [stats, setStats] = useState(null);
@@ -31,96 +33,107 @@ const EducatorDashboard = () => {
   if (loading) {
     return (
       <div className="text-center py-12">
-        <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
+        <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-[#D4AF37]/25 border-t-[#FFD700]" />
       </div>
     );
   }
 
   return (
-    <div>
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Educator Dashboard</h1>
-        <p className="text-gray-400">Manage your trade signals and performance</p>
+    <div className="space-y-6 slide-in">
+      <div className="pb-5 border-b border-[#D4AF37]/20">
+        <p className="metric-label mb-1">Educator Command</p>
+        <h1 className="text-3xl font-extrabold text-white tracking-tight">Educator Dashboard</h1>
+        <p className="text-[#94A3B8] text-sm mt-1">Manage published trade signals, performance, and real-time broadcasts</p>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div className="card p-6">
-          <div className="flex items-center justify-between">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="stat-card">
+          <div className="flex items-start justify-between relative z-10">
             <div>
-              <p className="text-sm font-medium text-gray-400">Active Trades</p>
-              <p className="text-2xl font-bold text-white mt-2">{stats?.activeTrades || 0}</p>
+              <p className="metric-label mb-2">Active Trades</p>
+              <p className="text-3xl font-extrabold text-white metric-value">{stats?.activeTrades || 0}</p>
             </div>
-            <SignalIcon className="w-12 h-12 text-green-500" />
+            <SignalIcon className="w-8 h-8 text-[#10B981]" />
+          </div>
+          <div className="mt-3 relative z-10">
+            <GoldSparkline data={[5, 8, 7, 11, 13, 15, 18]} width={96} height={28} />
           </div>
         </div>
 
-        <div className="card p-6">
-          <div className="flex items-center justify-between">
+        <div className="stat-card">
+          <div className="flex items-start justify-between relative z-10">
             <div>
-              <p className="text-sm font-medium text-gray-400">Total Trades</p>
-              <p className="text-2xl font-bold text-white mt-2">{stats?.totalTrades || 0}</p>
+              <p className="metric-label mb-2">Total Trades</p>
+              <p className="text-3xl font-extrabold text-white metric-value">{stats?.totalTrades || 0}</p>
             </div>
-            <ChartBarIcon className="w-12 h-12 text-primary-500" />
+            <ChartBarIcon className="w-8 h-8 text-[#FFD700]" />
+          </div>
+          <div className="mt-3 relative z-10">
+            <GoldSparkline data={[14, 19, 25, 30, 38, 45, 52]} width={96} height={28} />
           </div>
         </div>
 
-        <div className="card p-6">
-          <div className="flex items-center justify-between">
+        <div className="stat-card">
+          <div className="flex items-start justify-between relative z-10">
             <div>
-              <p className="text-sm font-medium text-gray-400">Win Rate</p>
-              <p className="text-2xl font-bold text-white mt-2">{stats?.winRate || 0}%</p>
+              <p className="metric-label mb-2">Win Rate</p>
+              <p className="text-3xl font-extrabold text-[#FFD700] metric-value">{stats?.winRate || 0}%</p>
             </div>
-            <CheckCircleIcon className="w-12 h-12 text-yellow-500" />
+            <CheckCircleIcon className="w-8 h-8 text-[#E5B83B]" />
+          </div>
+          <div className="mt-3 relative z-10">
+            <GoldSparkline data={[60, 62, 65, 64, 68, 72, 75]} width={96} height={28} />
           </div>
         </div>
       </div>
 
       {/* Recent Trades */}
       <div className="card p-6">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold text-white">Recent Trades</h2>
-          <a href="/educator/trades" className="text-primary-500 hover:text-primary-400 font-medium">
-            View All
-          </a>
+        <div className="flex items-center justify-between mb-5">
+          <div>
+            <p className="metric-label mb-1">Latest Calls</p>
+            <h2 className="text-xl font-extrabold text-white">Recent Trades</h2>
+          </div>
+          <Link to="/educator/trades" className="text-xs font-bold uppercase tracking-wider text-[#E5B83B] hover:text-[#FFD700]">
+            View All →
+          </Link>
         </div>
 
         {recentTrades.length === 0 ? (
           <div className="text-center py-8">
-            <SignalIcon className="w-12 h-12 text-gray-600 mx-auto mb-3" />
-            <p className="text-gray-400">No trades yet</p>
-            <a href="/educator/trades" className="btn btn-primary mt-4">
+            <SignalIcon className="w-12 h-12 text-[#E5B83B] mx-auto mb-3 opacity-80" />
+            <p className="text-[#94A3B8]">No trades published yet</p>
+            <Link to="/educator/trades" className="btn btn-gold mt-4">
               Create Your First Trade
-            </a>
+            </Link>
           </div>
         ) : (
           <div className="space-y-3">
             {recentTrades.map((trade) => (
-              <div key={trade.id} className="p-4 bg-dark-700 rounded-lg flex items-center justify-between">
+              <div key={trade.id} className="p-4 gcc-well flex items-center justify-between gap-4">
                 <div className="flex items-center space-x-4">
-                  <div className={`px-3 py-1 rounded-full text-sm font-medium ${
-                    trade.direction === 'buy' ? 'bg-green-900 text-green-300' : 'bg-red-900 text-red-300'
-                  }`}>
+                  <span className={`badge ${trade.direction === 'buy' ? 'badge-green' : 'badge-red'}`}>
                     {trade.direction.toUpperCase()}
-                  </div>
+                  </span>
                   <div>
-                    <p className="font-semibold text-white">{trade.asset}</p>
-                    <p className="text-xs text-gray-400">
+                    <p className="font-extrabold text-white">{trade.asset}</p>
+                    <p className="text-xs text-[#94A3B8] font-mono">
                       Entry: {parseFloat(trade.entry).toFixed(5)}
                     </p>
                   </div>
                 </div>
-                <div className="text-right">
+                <div className="flex items-center gap-2">
                   <span className={`badge ${
                     trade.status === 'active' ? 'badge-green' :
-                    trade.status === 'closed' ? 'badge-blue' : 'badge-red'
+                    trade.status === 'closed' ? 'badge-cobalt' : 'badge-red'
                   }`}>
                     {trade.status}
                   </span>
                   {trade.result && trade.result !== 'pending' && (
-                    <span className={`ml-2 badge ${
+                    <span className={`badge ${
                       trade.result === 'win' ? 'badge-green' :
-                      trade.result === 'loss' ? 'badge-red' : 'badge-yellow'
+                      trade.result === 'loss' ? 'badge-red' : 'badge-gold'
                     }`}>
                       {trade.result}
                     </span>
@@ -133,24 +146,22 @@ const EducatorDashboard = () => {
       </div>
 
       {/* Quick Actions */}
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <a href="/educator/trades" className="card p-6 hover:bg-dark-700/50 transition-colors">
-          <SignalIcon className="w-12 h-12 text-primary-500 mb-4" />
-          <h3 className="text-lg font-bold text-white mb-2">Manage Trades</h3>
-          <p className="text-gray-400">Create, edit, and close your trade signals</p>
-        </a>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Link to="/educator/trades" className="card card-interactive p-6 group">
+          <SignalIcon className="w-10 h-10 text-[#FFD700] mb-4" />
+          <h3 className="text-lg font-extrabold text-white group-hover:text-[#FFD700] mb-1">Manage Trades</h3>
+          <p className="text-sm text-[#94A3B8]">Create, edit, and close your active trade signals</p>
+        </Link>
 
-        <a href="/trades" className="card p-6 hover:bg-dark-700/50 transition-colors">
-          <ChartBarIcon className="w-12 h-12 text-green-500 mb-4" />
-          <h3 className="text-lg font-bold text-white mb-2">View All Signals</h3>
-          <p className="text-gray-400">See all published trade signals from educators</p>
-        </a>
+        <Link to="/trades" className="card card-interactive p-6 group">
+          <ChartBarIcon className="w-10 h-10 text-[#10B981] mb-4" />
+          <h3 className="text-lg font-extrabold text-white group-hover:text-[#FFD700] mb-1">View All Signals</h3>
+          <p className="text-sm text-[#94A3B8]">Inspect all published trade signals across the desk</p>
+        </Link>
       </div>
 
       {/* Signal Broadcast Section */}
-      <div className="mt-8">
-        <SignalBroadcast />
-      </div>
+      <SignalBroadcast />
     </div>
   );
 };

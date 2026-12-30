@@ -6,6 +6,7 @@ import useAuthStore from './store/authStore';
 // Layouts
 import MainLayout from './components/layouts/MainLayout';
 import AuthLayout from './components/layouts/AuthLayout';
+import ErrorBoundary from './components/ErrorBoundary';
 
 // Pages
 import Login from './pages/auth/Login';
@@ -47,8 +48,11 @@ const ProtectedRoute = ({ children, requireSubscription = false, requireRole = n
   // Wait for Zustand persist to hydrate before making redirect decisions
   if (!_hasHydrated) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-cyan-400" />
+      <div className="min-h-screen bg-[#091124] flex flex-col items-center justify-center gap-3">
+        <div className="animate-spin rounded-full h-10 w-10 border-2 border-[#D4AF37]/25 border-t-[#FFD700] shadow-[0_0_16px_rgba(212,175,55,0.3)]" />
+        <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E5B83B]">
+          Gold Circle Capital
+        </span>
       </div>
     );
   }
@@ -78,7 +82,7 @@ function App() {
   }, [_hasHydrated, isAuthenticated]);
 
   return (
-    <>
+    <ErrorBoundary fullScreen>
       <Router>
         <Routes>
           {/* Auth Routes */}
@@ -255,13 +259,38 @@ function App() {
         toastOptions={{
           duration: 4000,
           style: {
-            background: '#1e293b',
-            color: '#f1f5f9',
-            border: '1px solid #334155'
-          }
+            background: 'rgba(19, 34, 75, 0.94)',
+            backdropFilter: 'blur(16px)',
+            color: '#FFFFFF',
+            border: '1px solid rgba(212, 175, 55, 0.35)',
+            borderRadius: '12px',
+            boxShadow: '0 8px 28px rgba(9, 17, 36, 0.65), 0 0 14px rgba(212, 175, 55, 0.16)',
+            fontSize: '0.875rem',
+            fontWeight: 600,
+          },
+          success: {
+            style: {
+              border: '1px solid rgba(16, 185, 129, 0.45)',
+              boxShadow: '0 8px 28px rgba(9, 17, 36, 0.65), 0 0 14px rgba(16, 185, 129, 0.22)',
+            },
+            iconTheme: {
+              primary: '#10B981',
+              secondary: '#091124',
+            },
+          },
+          error: {
+            style: {
+              border: '1px solid rgba(239, 68, 68, 0.45)',
+              boxShadow: '0 8px 28px rgba(9, 17, 36, 0.65), 0 0 14px rgba(239, 68, 68, 0.22)',
+            },
+            iconTheme: {
+              primary: '#EF4444',
+              secondary: '#FFFFFF',
+            },
+          },
         }}
       />
-    </>
+    </ErrorBoundary>
   );
 }
 
